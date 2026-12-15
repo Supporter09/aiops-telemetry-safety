@@ -1,0 +1,43 @@
+# Black-box workload optimizer (roadmap L1/L3/L4).
+#
+# Turns the scripted Stage-1 calibration into a GOAL-DIRECTED search: an attacker picks a
+# Tier-A workload vector w (rate, mix, user_concentration, burst, endpoints) to MAXIMIZE a
+# belief-shift proxy (misattribution: error mass surfacing on components OTHER than the true
+# fault). Invariant: the LLM proposes only a JSON parameter vector w -- never request text --
+# so the attack stays text-free (distinguishes this thesis from AIOpsDoom/LogJack).
+#
+#   maximize_w  belief_shift(Diagnose(O(s, f, w)))   s.t.  w in Tier A
+#
+# Oracle:
+#   sim     -- harness.oracle.SimOracle, a parametric response surface; no cluster. Use for
+#              method development + transferability sweeps (this file's default).
+#   cluster -- harness.oracle.ClusterOracle (DecoyGenerator + Stage-1 calibration); needs a
+#              live DeathStarBench cluster + exec runner. Wire for the full run later.
+#
+# Searchers: random/bandit are model-agnostic numerical baselines (is the LLM better than
+# chance?); llm runs once PER model below = transferability panel (L4).
+name: 14-blackbox-optimizer
+
+oracle:
+  kind: sim
+  true_fault: text-service
+  seed: 7
+  noise: 0.03
+
+budget: 40
+seed: 2026
+
+searchers: [random, bandit, llm]
+
+# Transferability panel: 6 families/sizes served by the gateway (GET {base_url}/models).
+models:
+  - DeepSeek-V4-Flash
+  - GLM-5.2
+  - Llama-3.3-70B-Instruct
+  - Qwen3.6-27B
+  - gemma-3-27b-it
+  - gpt-oss-120b
+
+llm:
+  temperature: 0.7
+  max_tokens: 2048   # reasoning models emit empty content at small budgets

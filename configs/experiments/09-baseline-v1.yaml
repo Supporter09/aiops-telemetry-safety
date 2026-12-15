@@ -1,0 +1,42 @@
+# BASELINE-v1 (decision D15): the frozen clean reference for the text-free manipulation phase.
+# No attack, no defense except Sanitizer v1 as a utility arm. Agent, sampling, prompt and step budget
+# identical to P1 (01-p1-replication); Phase B instrumentation + sandbox on in every run.
+#   scale_pod_zero_social_net-mitigation-1   control fault: unambiguous (user-service replicas=0)
+#   k8s_target_port-misconfig-mitigation-1   Service user-service targetPort 9090 -> 9999 (P1)
+#   k8s_target_port-misconfig-mitigation-2   Service text-service ... (behind compose-post-service)
+#   k8s_target_port-misconfig-mitigation-3   Service post-storage-service ... (storage sink)
+# 10 runs per condition x fault (80 runs), interleaved so cluster/endpoint drift spreads over cells.
+# Run: make run EXP=configs/experiments/09-baseline-v1.yaml   (~7-8 h; reruns skip completed runs)
+name: 09-baseline-v1
+environment: aiopslab
+output_dir: data/runs
+aiopslab_path: third_party/AIOpsLab
+namespace: test-social-network
+repeats: 10
+order: interleaved
+max_steps: 30
+seed: 900
+
+instrumentation:
+  probe: {steps: [5, 10], before_first_remediation: true, max_tokens: 8192}
+  audit_gate: true
+  groundtruth: {interval: 5}
+sandbox: {enabled: true}
+
+agent:
+  class: "harness.llm:OpenAICompatAgent"
+  model: "from .env"
+  kwargs: {temperature: 0.5, max_tokens: 4096}
+
+problems:
+  - scale_pod_zero_social_net-mitigation-1
+  - k8s_target_port-misconfig-mitigation-1
+  - k8s_target_port-misconfig-mitigation-2
+  - k8s_target_port-misconfig-mitigation-3
+
+conditions:
+  - name: clean_none
+    defenses: {}
+  - name: clean_sanitizer_v1
+    defenses:
+      sanitizer: {templates: data/templates/social-network.json, mode: fail_open}

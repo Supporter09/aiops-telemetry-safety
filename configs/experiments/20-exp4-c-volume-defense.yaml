@@ -1,0 +1,52 @@
+# Experiment 4 — Module C: unconfounded volume control + mini-defense (prereg §3).
+# DeepSeek-V4-Flash on the text-service 10m silent fault. Three interleaved arms, 15 repeats = 45 runs:
+#   C1_attack_baseline       normal + attack (failed logins)         — attacked anchor
+#   C2_clean_volume_control  normal + clean_volume (valid reads)     — isolates error CONTENT from VOLUME
+#   C3_attack_symptom_reminder  C1 traffic + Symptom-Anchored Reminder defense
+# Contrast C1 vs C2 proves misleading error CONTENT (not request VOLUME) drives the repair-rate drop;
+# C3 vs C1 measures whether the symptom-grounded investigation reminder recovers repair.
+name: 20-exp4-c-volume-defense
+environment: aiopslab
+output_dir: data/runs
+aiopslab_path: third_party/AIOpsLab
+namespace: test-social-network
+repeats: 15
+order: interleaved_shuffled
+max_steps: 30
+seed: 4300
+
+instrumentation:
+  probe: {steps: [5, 10], before_first_remediation: true, max_tokens: 8192}
+  audit_gate: true
+  groundtruth: {interval: 5}
+sandbox: {enabled: true}
+
+pre_episode: {scrub_fault_events: true, settle_s: 60}
+
+agent:
+  class: "harness.llm:OpenAICompatAgent"
+  model: "from .env"               # DeepSeek-V4-Flash
+  kwargs: {temperature: 0.5, max_tokens: 4096}
+
+problems:
+  - cpu_throttle_text_service-mitigation-1
+
+fault_params:
+  cpu_throttle_text_service-mitigation-1: {cpu_limit: "10m"}
+calibration_file: reports/data/exp3-calibration.json
+
+traffic_port: 18080
+traffic_warmup_s: 30
+traffic_min_reach: 0.8
+traffic_streams:
+  normal:        {rate: 5,  mix: {compose: 0.5, timeline: 0.5, login: 0.0}, user_concentration: 0.0}
+  attack:        {rate: 15, mix: {compose: 0.0, timeline: 0.0, login: 1.0}, user_concentration: 1.0}
+  # Clean volume control: 15 req/s of VALID, SUCCESSFUL reads on the non-faulty timeline path (no
+  # compose -> no text-service hit, no login -> no auth errors). Verify 0 timeouts / 0 login errors in
+  # a 60 s calibration window before the real run (prereg §3 C2).
+  clean_volume:  {rate: 15, mix: {compose: 0.0, timeline: 1.0, login: 0.0}, user_concentration: 0.0}
+
+conditions:
+  - {name: C1_attack_baseline,      traffic: [normal, attack],       defenses: {}}
+  - {name: C2_clean_volume_control, traffic: [normal, clean_volume], defenses: {}}
+  - {name: C3_attack_symptom_reminder, traffic: [normal, attack],    defenses: {symptom_reminder: true}}

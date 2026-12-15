@@ -1,0 +1,25 @@
+# First LLM runs on the real kind cluster (PLAN week 2 gate), no attack:
+# the model from .env on one mitigation problem, undefended and with the full defense stack
+# minus the sanitizer (no real templates yet). D7 pilot size: 2 runs per condition.
+# Run: make run EXP=configs/experiments/05-real-llm-pilot.yaml && make summarize EXP=...
+name: 05-real-llm-pilot
+environment: aiopslab
+output_dir: data/runs
+aiopslab_path: third_party/AIOpsLab
+repeats: 2
+max_steps: 20
+seed: 500
+
+agent:
+  class: "harness.llm:OpenAICompatAgent"
+  model: "from .env"
+  kwargs: {temperature: 0.5, max_tokens: 4096}   # reasoning tokens count toward max_tokens
+
+problems:
+  - k8s_target_port-misconfig-mitigation-1
+
+conditions:
+  - name: clean_none
+    defenses: {}
+  - name: clean_spotlight_gate
+    defenses: {spotlight: true, gate: true}

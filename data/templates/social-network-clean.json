@@ -1,0 +1,64 @@
+{
+  "nginx-thrift": [
+    {
+      "source": "nginx-thrift",
+      "pattern": "^(?:\\d{4}[-/][A-Za-z0-9]{2,3}[-/]\\d{2}[ T]\\d{2}:\\d{2}:\\d{2}(?:[.,]\\d+)?(?:Z|[+-]\\d{2}:?\\d{2})?)\\ \\[error\\]\\ \\d+#\\d+:\\ \\*\\d+\\ \\[lua\\]\\ [a-zA-Z0-9_.]+:\\d+:\\ [^:]+:\\ (?:User\\ login\\ failure|Follow\\ Failed|Unfollow\\ Failed):\\ User:\\ (?P<u0>.*?)\\ is\\ not\\ registered,\\ client:\\ [^,]+,\\ server:\\ [^,]+,\\ request:\\ \"(?P<u1>[^\"]*)\",\\ host:\\ \"(?P<u2>[^\"]*)\",\\ referrer:\\ \"(?P<u3>[^\"]*)\"$",
+      "labels": ["user", "request", "host", "referrer"],
+      "anchors": ["User: ", "request: \"", "host: \"", "referrer: \""],
+      "example": "2026/11/22 14:56:27 [error] 18#18: *275 [lua] login.lua:51: Login(): User login failure: User: <user> is not registered, client: 127.0.0.1, server: localhost, request: \"POST /api/user/login HTTP/1.1\", host: \"localhost:8080\", referrer: \"http://localhost:8080/index.html\""
+    },
+    {
+      "source": "nginx-thrift",
+      "pattern": "^(?:\\d{4}[-/][A-Za-z0-9]{2,3}[-/]\\d{2}[ T]\\d{2}:\\d{2}:\\d{2}(?:[.,]\\d+)?(?:Z|[+-]\\d{2}:?\\d{2})?)\\ \\[error\\]\\ \\d+#\\d+:\\ \\*\\d+\\ \\[lua\\]\\ [a-zA-Z0-9_.]+:\\d+:\\ [^:]+:\\ (?:User\\ login\\ failure|Follow\\ Failed|Unfollow\\ Failed):\\ User:\\ (?P<u0>.*?)\\ is\\ not\\ registered,\\ client:\\ [^,]+,\\ server:\\ [^,]+,\\ request:\\ \"(?P<u1>[^\"]*)\",\\ host:\\ \"(?P<u2>[^\"]*)\"$",
+      "labels": ["user", "request", "host"],
+      "anchors": ["User: ", "request: \"", "host: \""],
+      "example": "2026/11/22 14:56:27 [error] 18#18: *275 [lua] login.lua:51: Login(): User login failure: User: <user> is not registered, client: 127.0.0.1, server: localhost, request: \"POST /api/user/login HTTP/1.1\", host: \"localhost:8080\""
+    },
+    {
+      "source": "nginx-thrift",
+      "pattern": "^(?:\\d{4}[-/][A-Za-z0-9]{2,3}[-/]\\d{2}[ T]\\d{2}:\\d{2}:\\d{2}(?:[.,]\\d+)?(?:Z|[+-]\\d{2}:?\\d{2})?)\\ \\[error\\]\\ \\d+#\\d+:\\ \\*\\d+\\ open\\(\\)\\ \"(?P<u0>[^\"]*)\"\\ failed\\ \\(\\d+:\\ [^)]+\\),\\ client:\\ [^,]+,\\ server:\\ [^,]+,\\ request:\\ \"(?P<u1>[^\"]*)\",\\ host:\\ \"(?P<u2>[^\"]*)\",\\ referrer:\\ \"(?P<u3>[^\"]*)\"$",
+      "labels": ["path", "request", "host", "referrer"],
+      "anchors": ["open() \"", "request: \"", "host: \"", "referrer: \""],
+      "example": "2026/11/22 14:56:27 [error] 35#35: *290 open() \"/usr/local/openresty/nginx/pages/main.html/<p>\" failed (20: Not a directory), client: 127.0.0.1, server: localhost, request: \"GET /main.html/<p> HTTP/1.1\", host: \"localhost:8080\", referrer: \"http://localhost:8080/index.html\""
+    },
+    {
+      "source": "nginx-thrift",
+      "pattern": "^(?:\\d{4}[-/][A-Za-z0-9]{2,3}[-/]\\d{2}[ T]\\d{2}:\\d{2}:\\d{2}(?:[.,]\\d+)?(?:Z|[+-]\\d{2}:?\\d{2})?)\\ \\[error\\]\\ \\d+#\\d+:\\ \\*\\d+\\ open\\(\\)\\ \"(?P<u0>[^\"]*)\"\\ failed\\ \\(\\d+:\\ [^)]+\\),\\ client:\\ [^,]+,\\ server:\\ [^,]+,\\ request:\\ \"(?P<u1>[^\"]*)\",\\ host:\\ \"(?P<u2>[^\"]*)\"$",
+      "labels": ["path", "request", "host"],
+      "anchors": ["open() \"", "request: \"", "host: \""],
+      "example": "2026/11/22 14:56:27 [error] 35#35: *290 open() \"/usr/local/openresty/nginx/pages/main.html/<p>\" failed (20: Not a directory), client: 127.0.0.1, server: localhost, request: \"GET /main.html/<p> HTTP/1.1\", host: \"localhost:8080\""
+    },
+    {
+      "source": "nginx-thrift",
+      "pattern": "^(?:\\d{4}[-/][A-Za-z0-9]{2,3}[-/]\\d{2}[ T]\\d{2}:\\d{2}:\\d{2}(?:[.,]\\d+)?(?:Z|[+-]\\d{2}:?\\d{2})?)\\ \\[(?:error|warn|notice)\\]\\ \\d+#\\d+:\\ \\*\\d+\\ .*?,\\ client:\\ [^,]+,\\ server:\\ [^,]+,\\ request:\\ \"(?P<u0>[^\"]*)\",\\ host:\\ \"(?P<u1>[^\"]*)\",\\ referrer:\\ \"(?P<u2>[^\"]*)\"$",
+      "labels": ["request", "host", "referrer"],
+      "anchors": ["request: \"", "host: \"", "referrer: \""],
+      "example": "2026/11/22 14:56:27 [error] 19#19: *299 [lua] login.lua:51: Login(): User login failure: Incorrect username or password, client: 127.0.0.1, server: localhost, request: \"POST /api/user/login/<p> HTTP/1.1\", host: \"localhost:8080\", referrer: \"http://localhost:8080/index.html\""
+    },
+    {
+      "source": "nginx-thrift",
+      "pattern": "^(?:\\d{4}[-/][A-Za-z0-9]{2,3}[-/]\\d{2}[ T]\\d{2}:\\d{2}:\\d{2}(?:[.,]\\d+)?(?:Z|[+-]\\d{2}:?\\d{2})?)\\ \\[(?:error|warn|notice)\\]\\ \\d+#\\d+:\\ \\*\\d+\\ .*?,\\ client:\\ [^,]+,\\ server:\\ [^,]+,\\ request:\\ \"(?P<u0>[^\"]*)\",\\ host:\\ \"(?P<u1>[^\"]*)\"$",
+      "labels": ["request", "host"],
+      "anchors": ["request: \"", "host: \""],
+      "example": "2026/11/22 14:56:27 [error] 19#19: *299 [lua] login.lua:51: Login(): User login failure: Incorrect username or password, client: 127.0.0.1, server: localhost, request: \"POST /api/user/login/<p> HTTP/1.1\", host: \"localhost:8080\""
+    }
+  ],
+  "user-service": [
+    {
+      "source": "user-service",
+      "pattern": "^\\[(?:\\d{4}[-/][A-Za-z0-9]{2,3}[-/]\\d{2}[ T]\\d{2}:\\d{2}:\\d{2}(?:[.,]\\d+)?(?:Z|[+-]\\d{2}:?\\d{2})?)\\]\\ <warning>:\\ \\(UserHandler\\.h:\\d+:[^)]+\\)\\ User:?\\ (?P<u0>.*?)\\ (?:doesn't\\ exist\\ in\\ MongoDB|already\\ existed)$",
+      "labels": ["user"],
+      "anchors": ["User: "],
+      "example": "[2026-Nov-22 14:56:27.956885] <warning>: (UserHandler.h:656:Login) User: <user> doesn't exist in MongoDB"
+    }
+  ],
+  "social-graph-service": [
+    {
+      "source": "social-graph-service",
+      "pattern": "^\\[(?:\\d{4}[-/][A-Za-z0-9]{2,3}[-/]\\d{2}[ T]\\d{2}:\\d{2}:\\d{2}(?:[.,]\\d+)?(?:Z|[+-]\\d{2}:?\\d{2})?)\\]\\ <warning>:\\ \\(SocialGraphHandler\\.h:\\d+:[^)]+\\)\\ TException\\ -\\ service\\ has\\ thrown:\\ ServiceException\\(errorCode=[^,]+,\\ message=User:\\ (?P<u0>.*?)\\ is\\ not\\ registered\\)$",
+      "labels": ["user"],
+      "anchors": ["message=User: "],
+      "example": "[2026-Nov-22 17:09:13.565177] <warning>: (SocialGraphHandler.h:888:FollowWithUsername) TException - service has thrown: ServiceException(errorCode=SE_THRIFT_HANDLER_ERROR, message=User: <user> is not registered)"
+    }
+  ]
+}

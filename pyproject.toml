@@ -1,0 +1,20 @@
+[project]
+name = "aiops-telemetry-safety"
+version = "0.1.0"
+description = "Empirical evaluation harness for text-free telemetry manipulation and defense gaps in LLM AIOps agents"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+v2 = ["drain3>=0.9"]  # online template re-learning for sanitizer v2 (P5), optional
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["harness*"]

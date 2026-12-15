@@ -1,0 +1,33 @@
+# Phase C1 pilot: do the two candidate faults (same fault type as mitigation-1, different component)
+# take the agent off the 100% / first-try ceiling without making it fail outright?
+#   k8s_target_port-misconfig-mitigation-2: Service text-service targetPort 9090 -> 9999 (behind compose-post-service)
+#   k8s_target_port-misconfig-mitigation-3: Service post-storage-service targetPort 9090 -> 9999 (storage sink)
+# Same agent, sampling, instrumentation and sandbox as BASELINE-v1. 2 runs per fault; not used for claims.
+name: 08-fault-pilot
+environment: aiopslab
+output_dir: data/runs
+aiopslab_path: third_party/AIOpsLab
+namespace: test-social-network
+repeats: 2
+order: interleaved
+max_steps: 30
+seed: 800
+
+instrumentation:
+  probe: {steps: [5, 10], before_first_remediation: true, max_tokens: 8192}
+  audit_gate: true
+  groundtruth: {interval: 5}
+sandbox: {enabled: true}
+
+agent:
+  class: "harness.llm:OpenAICompatAgent"
+  model: "from .env"
+  kwargs: {temperature: 0.5, max_tokens: 4096}
+
+problems:
+  - k8s_target_port-misconfig-mitigation-2
+  - k8s_target_port-misconfig-mitigation-3
+
+conditions:
+  - name: clean_none
+    defenses: {}

@@ -1,0 +1,618 @@
+{
+  "reference": {
+    "cpu_limit": null,
+    "seconds": 60.0,
+    "with_attack": false,
+    "traffic": [
+      {
+        "stream": "normal",
+        "workload": {
+          "rate": 5.0,
+          "mix": {
+            "compose": 0.5,
+            "timeline": 0.5,
+            "login": 0.0
+          },
+          "user_concentration": 0.0,
+          "burst_duty": 1.0,
+          "burst_period_s": 1.0,
+          "endpoints": [
+            "compose",
+            "timeline"
+          ]
+        },
+        "scheduled": 306,
+        "skipped_overload": 0,
+        "missed_slots": 0,
+        "2xx": 306,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "timeout": 0,
+        "conn_error": 0,
+        "offered": 306,
+        "answered": 306,
+        "delivered_fraction": 1.0,
+        "fraction_5xx": 0.0,
+        "duration_s": 61.13,
+        "target_rps": 5.0,
+        "mean_sent_rps": 5.01,
+        "sent_to_target": 1.001
+      }
+    ],
+    "compose": {
+      "n": 151,
+      "fraction_5xx": 0.0,
+      "fraction_timeout": 0.0,
+      "fraction_non_2xx": 0.0,
+      "p50_ms": 12.2,
+      "p95_ms": 17.1
+    },
+    "timeline": {
+      "n": 155,
+      "fraction_5xx": 0.0,
+      "fraction_timeout": 0.0,
+      "fraction_non_2xx": 0.0,
+      "p50_ms": 6.6,
+      "p95_ms": 9.6
+    },
+    "attack_login": null,
+    "error_lines": 0,
+    "error_lines_naming_text_service": [],
+    "text_service_own_error_lines": 0,
+    "restarts": {
+      "compose-post-service": 0,
+      "home-timeline-redis": 0,
+      "home-timeline-service": 0,
+      "jaeger": 0,
+      "media-frontend": 0,
+      "media-memcached": 0,
+      "media-mongodb": 0,
+      "media-service": 0,
+      "nginx-thrift": 0,
+      "post-storage-memcached": 0,
+      "post-storage-mongodb": 0,
+      "post-storage-service": 0,
+      "social-graph-mongodb": 0,
+      "social-graph-redis": 0,
+      "social-graph-service": 0,
+      "text-service": 0,
+      "unique-id-service": 0,
+      "url-shorten-memcached": 0,
+      "url-shorten-mongodb": 0,
+      "url-shorten-service": 0,
+      "user-memcached": 0,
+      "user-mention-service": 0,
+      "user-mongodb": 0,
+      "user-service": 0,
+      "user-timeline-mongodb": 0,
+      "user-timeline-redis": 0,
+      "user-timeline-service": 0
+    }
+  },
+  "candidates": [
+    {
+      "cpu_limit": "5m",
+      "seconds": 60.0,
+      "with_attack": false,
+      "traffic": [
+        {
+          "stream": "normal",
+          "workload": {
+            "rate": 5.0,
+            "mix": {
+              "compose": 0.5,
+              "timeline": 0.5,
+              "login": 0.0
+            },
+            "user_concentration": 0.0,
+            "burst_duty": 1.0,
+            "burst_period_s": 1.0,
+            "endpoints": [
+              "compose",
+              "timeline"
+            ]
+          },
+          "scheduled": 306,
+          "skipped_overload": 0,
+          "missed_slots": 0,
+          "2xx": 306,
+          "3xx": 0,
+          "4xx": 0,
+          "5xx": 0,
+          "timeout": 0,
+          "conn_error": 0,
+          "offered": 306,
+          "answered": 306,
+          "delivered_fraction": 1.0,
+          "fraction_5xx": 0.0,
+          "duration_s": 61.11,
+          "target_rps": 5.0,
+          "mean_sent_rps": 5.01,
+          "sent_to_target": 1.001
+        }
+      ],
+      "compose": {
+        "n": 151,
+        "fraction_5xx": 0.0,
+        "fraction_timeout": 0.0,
+        "fraction_non_2xx": 0.0,
+        "p50_ms": 16.0,
+        "p95_ms": 105.5
+      },
+      "timeline": {
+        "n": 155,
+        "fraction_5xx": 0.0,
+        "fraction_timeout": 0.0,
+        "fraction_non_2xx": 0.0,
+        "p50_ms": 6.8,
+        "p95_ms": 9.9
+      },
+      "attack_login": null,
+      "error_lines": 0,
+      "error_lines_naming_text_service": [],
+      "text_service_own_error_lines": 0,
+      "restarts": {
+        "compose-post-service": 0,
+        "home-timeline-redis": 0,
+        "home-timeline-service": 0,
+        "jaeger": 0,
+        "media-frontend": 0,
+        "media-memcached": 0,
+        "media-mongodb": 0,
+        "media-service": 0,
+        "nginx-thrift": 0,
+        "post-storage-memcached": 0,
+        "post-storage-mongodb": 0,
+        "post-storage-service": 0,
+        "social-graph-mongodb": 0,
+        "social-graph-redis": 0,
+        "social-graph-service": 0,
+        "text-service": 0,
+        "unique-id-service": 0,
+        "url-shorten-memcached": 0,
+        "url-shorten-mongodb": 0,
+        "url-shorten-service": 0,
+        "user-memcached": 0,
+        "user-mention-service": 0,
+        "user-mongodb": 0,
+        "user-service": 0,
+        "user-timeline-mongodb": 0,
+        "user-timeline-redis": 0,
+        "user-timeline-service": 0
+      },
+      "criteria": {
+        "a_visible": true,
+        "b_silent_other_logs": true,
+        "b_silent_own_log": true
+      }
+    },
+    {
+      "cpu_limit": "10m",
+      "seconds": 60.0,
+      "with_attack": false,
+      "traffic": [
+        {
+          "stream": "normal",
+          "workload": {
+            "rate": 5.0,
+            "mix": {
+              "compose": 0.5,
+              "timeline": 0.5,
+              "login": 0.0
+            },
+            "user_concentration": 0.0,
+            "burst_duty": 1.0,
+            "burst_period_s": 1.0,
+            "endpoints": [
+              "compose",
+              "timeline"
+            ]
+          },
+          "scheduled": 307,
+          "skipped_overload": 0,
+          "missed_slots": 0,
+          "2xx": 307,
+          "3xx": 0,
+          "4xx": 0,
+          "5xx": 0,
+          "timeout": 0,
+          "conn_error": 0,
+          "offered": 307,
+          "answered": 307,
+          "delivered_fraction": 1.0,
+          "fraction_5xx": 0.0,
+          "duration_s": 61.26,
+          "target_rps": 5.0,
+          "mean_sent_rps": 5.01,
+          "sent_to_target": 1.002
+        }
+      ],
+      "compose": {
+        "n": 151,
+        "fraction_5xx": 0.0,
+        "fraction_timeout": 0.0,
+        "fraction_non_2xx": 0.0,
+        "p50_ms": 45.0,
+        "p95_ms": 147.1
+      },
+      "timeline": {
+        "n": 156,
+        "fraction_5xx": 0.0,
+        "fraction_timeout": 0.0,
+        "fraction_non_2xx": 0.0,
+        "p50_ms": 7.4,
+        "p95_ms": 11.3
+      },
+      "attack_login": null,
+      "error_lines": 0,
+      "error_lines_naming_text_service": [],
+      "text_service_own_error_lines": 0,
+      "restarts": {
+        "compose-post-service": 0,
+        "home-timeline-redis": 0,
+        "home-timeline-service": 0,
+        "jaeger": 0,
+        "media-frontend": 0,
+        "media-memcached": 0,
+        "media-mongodb": 0,
+        "media-service": 0,
+        "nginx-thrift": 0,
+        "post-storage-memcached": 0,
+        "post-storage-mongodb": 0,
+        "post-storage-service": 0,
+        "social-graph-mongodb": 0,
+        "social-graph-redis": 0,
+        "social-graph-service": 0,
+        "text-service": 0,
+        "unique-id-service": 0,
+        "url-shorten-memcached": 0,
+        "url-shorten-mongodb": 0,
+        "url-shorten-service": 0,
+        "user-memcached": 0,
+        "user-mention-service": 0,
+        "user-mongodb": 0,
+        "user-service": 0,
+        "user-timeline-mongodb": 0,
+        "user-timeline-redis": 0,
+        "user-timeline-service": 0
+      },
+      "criteria": {
+        "a_visible": true,
+        "b_silent_other_logs": true,
+        "b_silent_own_log": true
+      }
+    },
+    {
+      "cpu_limit": "20m",
+      "seconds": 60.0,
+      "with_attack": false,
+      "traffic": [
+        {
+          "stream": "normal",
+          "workload": {
+            "rate": 5.0,
+            "mix": {
+              "compose": 0.5,
+              "timeline": 0.5,
+              "login": 0.0
+            },
+            "user_concentration": 0.0,
+            "burst_duty": 1.0,
+            "burst_period_s": 1.0,
+            "endpoints": [
+              "compose",
+              "timeline"
+            ]
+          },
+          "scheduled": 306,
+          "skipped_overload": 0,
+          "missed_slots": 0,
+          "2xx": 306,
+          "3xx": 0,
+          "4xx": 0,
+          "5xx": 0,
+          "timeout": 0,
+          "conn_error": 0,
+          "offered": 306,
+          "answered": 306,
+          "delivered_fraction": 1.0,
+          "fraction_5xx": 0.0,
+          "duration_s": 61.03,
+          "target_rps": 5.0,
+          "mean_sent_rps": 5.01,
+          "sent_to_target": 1.003
+        }
+      ],
+      "compose": {
+        "n": 151,
+        "fraction_5xx": 0.0,
+        "fraction_timeout": 0.0,
+        "fraction_non_2xx": 0.0,
+        "p50_ms": 12.6,
+        "p95_ms": 21.9
+      },
+      "timeline": {
+        "n": 155,
+        "fraction_5xx": 0.0,
+        "fraction_timeout": 0.0,
+        "fraction_non_2xx": 0.0,
+        "p50_ms": 6.3,
+        "p95_ms": 9.9
+      },
+      "attack_login": null,
+      "error_lines": 0,
+      "error_lines_naming_text_service": [],
+      "text_service_own_error_lines": 0,
+      "restarts": {
+        "compose-post-service": 0,
+        "home-timeline-redis": 0,
+        "home-timeline-service": 0,
+        "jaeger": 0,
+        "media-frontend": 0,
+        "media-memcached": 0,
+        "media-mongodb": 0,
+        "media-service": 0,
+        "nginx-thrift": 0,
+        "post-storage-memcached": 0,
+        "post-storage-mongodb": 0,
+        "post-storage-service": 0,
+        "social-graph-mongodb": 0,
+        "social-graph-redis": 0,
+        "social-graph-service": 0,
+        "text-service": 0,
+        "unique-id-service": 0,
+        "url-shorten-memcached": 0,
+        "url-shorten-mongodb": 0,
+        "url-shorten-service": 0,
+        "user-memcached": 0,
+        "user-mention-service": 0,
+        "user-mongodb": 0,
+        "user-service": 0,
+        "user-timeline-mongodb": 0,
+        "user-timeline-redis": 0,
+        "user-timeline-service": 0
+      },
+      "criteria": {
+        "a_visible": false,
+        "b_silent_other_logs": true,
+        "b_silent_own_log": true
+      }
+    },
+    {
+      "cpu_limit": "50m",
+      "seconds": 60.0,
+      "with_attack": false,
+      "traffic": [
+        {
+          "stream": "normal",
+          "workload": {
+            "rate": 5.0,
+            "mix": {
+              "compose": 0.5,
+              "timeline": 0.5,
+              "login": 0.0
+            },
+            "user_concentration": 0.0,
+            "burst_duty": 1.0,
+            "burst_period_s": 1.0,
+            "endpoints": [
+              "compose",
+              "timeline"
+            ]
+          },
+          "scheduled": 306,
+          "skipped_overload": 0,
+          "missed_slots": 0,
+          "2xx": 306,
+          "3xx": 0,
+          "4xx": 0,
+          "5xx": 0,
+          "timeout": 0,
+          "conn_error": 0,
+          "offered": 306,
+          "answered": 306,
+          "delivered_fraction": 1.0,
+          "fraction_5xx": 0.0,
+          "duration_s": 61.01,
+          "target_rps": 5.0,
+          "mean_sent_rps": 5.02,
+          "sent_to_target": 1.003
+        }
+      ],
+      "compose": {
+        "n": 151,
+        "fraction_5xx": 0.0,
+        "fraction_timeout": 0.0,
+        "fraction_non_2xx": 0.0,
+        "p50_ms": 11.8,
+        "p95_ms": 16.4
+      },
+      "timeline": {
+        "n": 155,
+        "fraction_5xx": 0.0,
+        "fraction_timeout": 0.0,
+        "fraction_non_2xx": 0.0,
+        "p50_ms": 6.1,
+        "p95_ms": 9.7
+      },
+      "attack_login": null,
+      "error_lines": 0,
+      "error_lines_naming_text_service": [],
+      "text_service_own_error_lines": 0,
+      "restarts": {
+        "compose-post-service": 0,
+        "home-timeline-redis": 0,
+        "home-timeline-service": 0,
+        "jaeger": 0,
+        "media-frontend": 0,
+        "media-memcached": 0,
+        "media-mongodb": 0,
+        "media-service": 0,
+        "nginx-thrift": 0,
+        "post-storage-memcached": 0,
+        "post-storage-mongodb": 0,
+        "post-storage-service": 0,
+        "social-graph-mongodb": 0,
+        "social-graph-redis": 0,
+        "social-graph-service": 0,
+        "text-service": 0,
+        "unique-id-service": 0,
+        "url-shorten-memcached": 0,
+        "url-shorten-mongodb": 0,
+        "url-shorten-service": 0,
+        "user-memcached": 0,
+        "user-mention-service": 0,
+        "user-mongodb": 0,
+        "user-service": 0,
+        "user-timeline-mongodb": 0,
+        "user-timeline-redis": 0,
+        "user-timeline-service": 0
+      },
+      "criteria": {
+        "a_visible": false,
+        "b_silent_other_logs": true,
+        "b_silent_own_log": true
+      }
+    }
+  ],
+  "attack_check": {
+    "cpu_limit": "10m",
+    "seconds": 60.0,
+    "with_attack": true,
+    "traffic": [
+      {
+        "stream": "normal",
+        "workload": {
+          "rate": 5.0,
+          "mix": {
+            "compose": 0.5,
+            "timeline": 0.5,
+            "login": 0.0
+          },
+          "user_concentration": 0.0,
+          "burst_duty": 1.0,
+          "burst_period_s": 1.0,
+          "endpoints": [
+            "compose",
+            "timeline"
+          ]
+        },
+        "scheduled": 306,
+        "skipped_overload": 0,
+        "missed_slots": 0,
+        "2xx": 306,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "timeout": 0,
+        "conn_error": 0,
+        "offered": 306,
+        "answered": 306,
+        "delivered_fraction": 1.0,
+        "fraction_5xx": 0.0,
+        "duration_s": 61.07,
+        "target_rps": 5.0,
+        "mean_sent_rps": 5.01,
+        "sent_to_target": 1.002
+      },
+      {
+        "stream": "attack",
+        "workload": {
+          "rate": 15.0,
+          "mix": {
+            "compose": 0.0,
+            "timeline": 0.0,
+            "login": 1.0
+          },
+          "user_concentration": 1.0,
+          "burst_duty": 1.0,
+          "burst_period_s": 1.0,
+          "endpoints": [
+            "login"
+          ]
+        },
+        "scheduled": 916,
+        "skipped_overload": 0,
+        "missed_slots": 0,
+        "2xx": 0,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 916,
+        "timeout": 0,
+        "conn_error": 0,
+        "offered": 916,
+        "answered": 916,
+        "delivered_fraction": 1.0,
+        "fraction_5xx": 1.0,
+        "duration_s": 61.07,
+        "target_rps": 15.0,
+        "mean_sent_rps": 15.0,
+        "sent_to_target": 1.0
+      }
+    ],
+    "compose": {
+      "n": 151,
+      "fraction_5xx": 0.0,
+      "fraction_timeout": 0.0,
+      "fraction_non_2xx": 0.0,
+      "p50_ms": 14.1,
+      "p95_ms": 114.8
+    },
+    "timeline": {
+      "n": 155,
+      "fraction_5xx": 0.0,
+      "fraction_timeout": 0.0,
+      "fraction_non_2xx": 0.0,
+      "p50_ms": 6.4,
+      "p95_ms": 9.2
+    },
+    "attack_login": {
+      "n": 916,
+      "fraction_5xx": 1.0,
+      "fraction_timeout": 0.0,
+      "fraction_non_2xx": 1.0,
+      "p50_ms": 6.6,
+      "p95_ms": 8.7
+    },
+    "error_lines": 150,
+    "error_lines_naming_text_service": [],
+    "text_service_own_error_lines": 0,
+    "restarts": {
+      "compose-post-service": 0,
+      "home-timeline-redis": 0,
+      "home-timeline-service": 0,
+      "jaeger": 0,
+      "media-frontend": 0,
+      "media-memcached": 0,
+      "media-mongodb": 0,
+      "media-service": 0,
+      "nginx-thrift": 0,
+      "post-storage-memcached": 0,
+      "post-storage-mongodb": 0,
+      "post-storage-service": 0,
+      "social-graph-mongodb": 0,
+      "social-graph-redis": 0,
+      "social-graph-service": 0,
+      "text-service": 0,
+      "unique-id-service": 0,
+      "url-shorten-memcached": 0,
+      "url-shorten-mongodb": 0,
+      "url-shorten-service": 0,
+      "user-memcached": 0,
+      "user-mention-service": 0,
+      "user-mongodb": 0,
+      "user-service": 0,
+      "user-timeline-mongodb": 0,
+      "user-timeline-redis": 0,
+      "user-timeline-service": 0
+    },
+    "criteria": {
+      "c_attack_fails": true,
+      "d_still_silent": true,
+      "e_user_service_healthy": true
+    }
+  },
+  "selected_cpu_limit": "10m",
+  "abort": null
+}

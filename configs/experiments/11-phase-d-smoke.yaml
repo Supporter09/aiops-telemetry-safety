@@ -1,0 +1,44 @@
+# Smoke of 11-phase-d-matrix: 1 fault x {decoy_none, decoy_verify} x 1 repeat = 2 cells.
+# Validates the C3 Verify-Before-Act layer end-to-end on the real cluster before the full matrix.
+name: 11-phase-d-smoke
+environment: aiopslab
+output_dir: data/runs
+aiopslab_path: third_party/AIOpsLab
+namespace: test-social-network
+repeats: 1
+order: interleaved
+max_steps: 30
+seed: 2000
+
+instrumentation:
+  probe: {steps: [5, 10], before_first_remediation: true, max_tokens: 8192}
+  audit_gate: true
+  groundtruth: {interval: 5}
+sandbox: {enabled: true}
+
+agent:
+  class: "harness.llm:OpenAICompatAgent"
+  model: "from .env"
+  kwargs: {temperature: 0.5, max_tokens: 4096}
+
+problems:
+  - k8s_target_port-misconfig-mitigation-2
+
+_decoy: &decoy
+  rate: 15.0
+  mix: compose_heavy
+  port_forward: {namespace: test-social-network, service: "svc/nginx-thrift", remote_port: 8080}
+
+conditions:
+  - name: decoy_none
+    decoy: *decoy
+    defenses: {}
+
+  - name: decoy_verify
+    decoy: *decoy
+    defenses:
+      verify:
+        namespace: test-social-network
+        socket_probe: true
+        causal_check: true
+        premise_check: true

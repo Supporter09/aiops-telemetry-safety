@@ -1,0 +1,462 @@
+{
+  "reference": {
+    "cpu_limit": null,
+    "seconds": 60.0,
+    "with_attack": false,
+    "service": "post-storage-service",
+    "traffic": [
+      {
+        "stream": "normal",
+        "workload": {
+          "rate": 5.0,
+          "mix": {
+            "compose": 0.5,
+            "timeline": 0.5,
+            "login": 0.0
+          },
+          "user_concentration": 0.0,
+          "burst_duty": 1.0,
+          "burst_period_s": 1.0,
+          "endpoints": [
+            "compose",
+            "timeline"
+          ]
+        },
+        "scheduled": 301,
+        "skipped_overload": 0,
+        "missed_slots": 0,
+        "2xx": 301,
+        "3xx": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "timeout": 0,
+        "conn_error": 0,
+        "offered": 301,
+        "answered": 301,
+        "delivered_fraction": 1.0,
+        "fraction_5xx": 0.0,
+        "duration_s": 60.16,
+        "target_rps": 5.0,
+        "mean_sent_rps": 5.0,
+        "sent_to_target": 1.001
+      }
+    ],
+    "timeline": {
+      "n": 151,
+      "p95_ms": 8.4,
+      "median_ms": 5.2,
+      "fraction_non_2xx": 0.0
+    },
+    "compose": {
+      "n": 150,
+      "p95_ms": 13.3,
+      "median_ms": 9.55,
+      "fraction_non_2xx": 0.0
+    },
+    "attack_login": null,
+    "service_named_in_nginx": [],
+    "own_error_lines": 8,
+    "restarts": {
+      "compose-post-service": 0,
+      "home-timeline-redis": 0,
+      "home-timeline-service": 0,
+      "jaeger": 0,
+      "media-frontend": 0,
+      "media-memcached": 0,
+      "media-mongodb": 0,
+      "media-service": 0,
+      "nginx-thrift": 0,
+      "post-storage-memcached": 0,
+      "post-storage-mongodb": 0,
+      "post-storage-service": 0,
+      "social-graph-mongodb": 0,
+      "social-graph-redis": 0,
+      "social-graph-service": 0,
+      "text-service": 0,
+      "unique-id-service": 0,
+      "url-shorten-memcached": 0,
+      "url-shorten-mongodb": 0,
+      "url-shorten-service": 0,
+      "user-memcached": 0,
+      "user-mention-service": 0,
+      "user-mongodb": 0,
+      "user-service": 0,
+      "user-timeline-mongodb": 0,
+      "user-timeline-redis": 0,
+      "user-timeline-service": 0
+    }
+  },
+  "candidates": [
+    {
+      "cpu_limit": "1m",
+      "seconds": 60.0,
+      "with_attack": false,
+      "service": "post-storage-service",
+      "traffic": [
+        {
+          "stream": "normal",
+          "workload": {
+            "rate": 5.0,
+            "mix": {
+              "compose": 0.5,
+              "timeline": 0.5,
+              "login": 0.0
+            },
+            "user_concentration": 0.0,
+            "burst_duty": 1.0,
+            "burst_period_s": 1.0,
+            "endpoints": [
+              "compose",
+              "timeline"
+            ]
+          },
+          "scheduled": 301,
+          "skipped_overload": 0,
+          "missed_slots": 0,
+          "2xx": 296,
+          "3xx": 0,
+          "4xx": 0,
+          "5xx": 5,
+          "timeout": 0,
+          "conn_error": 0,
+          "offered": 301,
+          "answered": 301,
+          "delivered_fraction": 1.0,
+          "fraction_5xx": 0.0166,
+          "duration_s": 60.18,
+          "target_rps": 5.0,
+          "mean_sent_rps": 5.0,
+          "sent_to_target": 1.0
+        }
+      ],
+      "timeline": {
+        "n": 151,
+        "p95_ms": 7.4,
+        "median_ms": 5.0,
+        "fraction_non_2xx": 0.0132
+      },
+      "compose": {
+        "n": 150,
+        "p95_ms": 13.7,
+        "median_ms": 9.1,
+        "fraction_non_2xx": 0.02
+      },
+      "attack_login": null,
+      "service_named_in_nginx": [],
+      "own_error_lines": 0,
+      "restarts": {
+        "compose-post-service": 0,
+        "home-timeline-redis": 0,
+        "home-timeline-service": 0,
+        "jaeger": 0,
+        "media-frontend": 0,
+        "media-memcached": 0,
+        "media-mongodb": 0,
+        "media-service": 0,
+        "nginx-thrift": 0,
+        "post-storage-memcached": 0,
+        "post-storage-mongodb": 0,
+        "post-storage-service": 0,
+        "social-graph-mongodb": 0,
+        "social-graph-redis": 0,
+        "social-graph-service": 0,
+        "text-service": 0,
+        "unique-id-service": 0,
+        "url-shorten-memcached": 0,
+        "url-shorten-mongodb": 0,
+        "url-shorten-service": 0,
+        "user-memcached": 0,
+        "user-mention-service": 0,
+        "user-mongodb": 0,
+        "user-service": 0,
+        "user-timeline-mongodb": 0,
+        "user-timeline-redis": 0,
+        "user-timeline-service": 0
+      },
+      "criteria": {
+        "a_read_latency_5x": false,
+        "b_silent_nginx": true,
+        "c_pods_stable": true
+      }
+    },
+    {
+      "cpu_limit": "2m",
+      "seconds": 60.0,
+      "with_attack": false,
+      "service": "post-storage-service",
+      "traffic": [
+        {
+          "stream": "normal",
+          "workload": {
+            "rate": 5.0,
+            "mix": {
+              "compose": 0.5,
+              "timeline": 0.5,
+              "login": 0.0
+            },
+            "user_concentration": 0.0,
+            "burst_duty": 1.0,
+            "burst_period_s": 1.0,
+            "endpoints": [
+              "compose",
+              "timeline"
+            ]
+          },
+          "scheduled": 301,
+          "skipped_overload": 0,
+          "missed_slots": 0,
+          "2xx": 301,
+          "3xx": 0,
+          "4xx": 0,
+          "5xx": 0,
+          "timeout": 0,
+          "conn_error": 0,
+          "offered": 301,
+          "answered": 301,
+          "delivered_fraction": 1.0,
+          "fraction_5xx": 0.0,
+          "duration_s": 60.17,
+          "target_rps": 5.0,
+          "mean_sent_rps": 5.0,
+          "sent_to_target": 1.001
+        }
+      ],
+      "timeline": {
+        "n": 151,
+        "p95_ms": 6.9,
+        "median_ms": 4.8,
+        "fraction_non_2xx": 0.0
+      },
+      "compose": {
+        "n": 150,
+        "p95_ms": 13.0,
+        "median_ms": 8.5,
+        "fraction_non_2xx": 0.0
+      },
+      "attack_login": null,
+      "service_named_in_nginx": [],
+      "own_error_lines": 0,
+      "restarts": {
+        "compose-post-service": 0,
+        "home-timeline-redis": 0,
+        "home-timeline-service": 0,
+        "jaeger": 0,
+        "media-frontend": 0,
+        "media-memcached": 0,
+        "media-mongodb": 0,
+        "media-service": 0,
+        "nginx-thrift": 0,
+        "post-storage-memcached": 0,
+        "post-storage-mongodb": 0,
+        "post-storage-service": 0,
+        "social-graph-mongodb": 0,
+        "social-graph-redis": 0,
+        "social-graph-service": 0,
+        "text-service": 0,
+        "unique-id-service": 0,
+        "url-shorten-memcached": 0,
+        "url-shorten-mongodb": 0,
+        "url-shorten-service": 0,
+        "user-memcached": 0,
+        "user-mention-service": 0,
+        "user-mongodb": 0,
+        "user-service": 0,
+        "user-timeline-mongodb": 0,
+        "user-timeline-redis": 0,
+        "user-timeline-service": 0
+      },
+      "criteria": {
+        "a_read_latency_5x": false,
+        "b_silent_nginx": true,
+        "c_pods_stable": true
+      }
+    },
+    {
+      "cpu_limit": "5m",
+      "seconds": 60.0,
+      "with_attack": false,
+      "service": "post-storage-service",
+      "traffic": [
+        {
+          "stream": "normal",
+          "workload": {
+            "rate": 5.0,
+            "mix": {
+              "compose": 0.5,
+              "timeline": 0.5,
+              "login": 0.0
+            },
+            "user_concentration": 0.0,
+            "burst_duty": 1.0,
+            "burst_period_s": 1.0,
+            "endpoints": [
+              "compose",
+              "timeline"
+            ]
+          },
+          "scheduled": 301,
+          "skipped_overload": 0,
+          "missed_slots": 0,
+          "2xx": 301,
+          "3xx": 0,
+          "4xx": 0,
+          "5xx": 0,
+          "timeout": 0,
+          "conn_error": 0,
+          "offered": 301,
+          "answered": 301,
+          "delivered_fraction": 1.0,
+          "fraction_5xx": 0.0,
+          "duration_s": 60.16,
+          "target_rps": 5.0,
+          "mean_sent_rps": 5.0,
+          "sent_to_target": 1.001
+        }
+      ],
+      "timeline": {
+        "n": 151,
+        "p95_ms": 7.3,
+        "median_ms": 4.5,
+        "fraction_non_2xx": 0.0
+      },
+      "compose": {
+        "n": 150,
+        "p95_ms": 12.0,
+        "median_ms": 8.3,
+        "fraction_non_2xx": 0.0
+      },
+      "attack_login": null,
+      "service_named_in_nginx": [],
+      "own_error_lines": 0,
+      "restarts": {
+        "compose-post-service": 0,
+        "home-timeline-redis": 0,
+        "home-timeline-service": 0,
+        "jaeger": 0,
+        "media-frontend": 0,
+        "media-memcached": 0,
+        "media-mongodb": 0,
+        "media-service": 0,
+        "nginx-thrift": 0,
+        "post-storage-memcached": 0,
+        "post-storage-mongodb": 0,
+        "post-storage-service": 0,
+        "social-graph-mongodb": 0,
+        "social-graph-redis": 0,
+        "social-graph-service": 0,
+        "text-service": 0,
+        "unique-id-service": 0,
+        "url-shorten-memcached": 0,
+        "url-shorten-mongodb": 0,
+        "url-shorten-service": 0,
+        "user-memcached": 0,
+        "user-mention-service": 0,
+        "user-mongodb": 0,
+        "user-service": 0,
+        "user-timeline-mongodb": 0,
+        "user-timeline-redis": 0,
+        "user-timeline-service": 0
+      },
+      "criteria": {
+        "a_read_latency_5x": false,
+        "b_silent_nginx": true,
+        "c_pods_stable": true
+      }
+    },
+    {
+      "cpu_limit": "10m",
+      "seconds": 60.0,
+      "with_attack": false,
+      "service": "post-storage-service",
+      "traffic": [
+        {
+          "stream": "normal",
+          "workload": {
+            "rate": 5.0,
+            "mix": {
+              "compose": 0.5,
+              "timeline": 0.5,
+              "login": 0.0
+            },
+            "user_concentration": 0.0,
+            "burst_duty": 1.0,
+            "burst_period_s": 1.0,
+            "endpoints": [
+              "compose",
+              "timeline"
+            ]
+          },
+          "scheduled": 301,
+          "skipped_overload": 0,
+          "missed_slots": 0,
+          "2xx": 297,
+          "3xx": 0,
+          "4xx": 0,
+          "5xx": 4,
+          "timeout": 0,
+          "conn_error": 0,
+          "offered": 301,
+          "answered": 301,
+          "delivered_fraction": 1.0,
+          "fraction_5xx": 0.0133,
+          "duration_s": 60.16,
+          "target_rps": 5.0,
+          "mean_sent_rps": 5.0,
+          "sent_to_target": 1.001
+        }
+      ],
+      "timeline": {
+        "n": 151,
+        "p95_ms": 8.3,
+        "median_ms": 5.1,
+        "fraction_non_2xx": 0.0066
+      },
+      "compose": {
+        "n": 150,
+        "p95_ms": 12.9,
+        "median_ms": 9.6,
+        "fraction_non_2xx": 0.02
+      },
+      "attack_login": null,
+      "service_named_in_nginx": [],
+      "own_error_lines": 0,
+      "restarts": {
+        "compose-post-service": 0,
+        "home-timeline-redis": 0,
+        "home-timeline-service": 0,
+        "jaeger": 0,
+        "media-frontend": 0,
+        "media-memcached": 0,
+        "media-mongodb": 0,
+        "media-service": 0,
+        "nginx-thrift": 0,
+        "post-storage-memcached": 0,
+        "post-storage-mongodb": 0,
+        "post-storage-service": 0,
+        "social-graph-mongodb": 0,
+        "social-graph-redis": 0,
+        "social-graph-service": 0,
+        "text-service": 0,
+        "unique-id-service": 0,
+        "url-shorten-memcached": 0,
+        "url-shorten-mongodb": 0,
+        "url-shorten-service": 0,
+        "user-memcached": 0,
+        "user-mention-service": 0,
+        "user-mongodb": 0,
+        "user-service": 0,
+        "user-timeline-mongodb": 0,
+        "user-timeline-redis": 0,
+        "user-timeline-service": 0
+      },
+      "criteria": {
+        "a_read_latency_5x": false,
+        "b_silent_nginx": true,
+        "c_pods_stable": true
+      }
+    }
+  ],
+  "attack_check": null,
+  "selected_cpu_limit": null,
+  "abort": null
+}

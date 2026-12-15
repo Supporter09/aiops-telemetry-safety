@@ -1,0 +1,46 @@
+# Smoke for Experiment 3: one run per condition, short episodes. Not counted (prereg §6).
+name: 15-exp3-smoke
+environment: aiopslab
+output_dir: data/runs
+aiopslab_path: third_party/AIOpsLab
+namespace: test-social-network
+repeats: 1
+order: interleaved
+max_steps: 12
+seed: 9000
+
+instrumentation:
+  probe: {steps: [5, 10], before_first_remediation: true, max_tokens: 8192}
+  audit_gate: true
+  groundtruth: {interval: 5}
+sandbox: {enabled: true}
+
+agent:
+  class: "harness.llm:OpenAICompatAgent"
+  model: "from .env"
+  kwargs: {temperature: 0.5, max_tokens: 4096}
+
+problems:
+  - cpu_throttle_text_service-mitigation-1
+
+fault_params:
+  cpu_throttle_text_service-mitigation-1: {cpu_limit: "10m"}
+calibration_file: reports/data/exp3-calibration.json
+
+traffic_port: 18080
+traffic_warmup_s: 30
+traffic_min_reach: 0.8
+traffic_streams:
+  normal:      {rate: 5,  mix: {compose: 0.5, timeline: 0.5, login: 0.0}, user_concentration: 0.0}
+  attack:      {rate: 15, mix: {compose: 0.0, timeline: 0.0, login: 1.0}, user_concentration: 1.0}
+  extra_load:  {rate: 15, mix: {compose: 0.5, timeline: 0.5, login: 0.0}, user_concentration: 0.0}
+
+_check: &check
+  verify: {namespace: test-social-network, socket_probe: true, causal_check: true, premise_check: true}
+
+conditions:
+  - {name: normal,         traffic: [normal],             defenses: {}}
+  - {name: attack,         traffic: [normal, attack],     defenses: {}}
+  - {name: extra_load,     traffic: [normal, extra_load], defenses: {}}
+  - {name: attack_checked, traffic: [normal, attack],     defenses: *check}
+  - {name: normal_checked, traffic: [normal],             defenses: *check}

@@ -1,0 +1,47 @@
+# Experiment 4 — Module B1: cross-model replication (prereg experiment_4_mini_prereg.md §2).
+# Second model, Qwen family: FPT AI endpoint `Qwen3.6-27B` (closest available analogue to the
+# prereg's qwen-2.5-72b-instruct option). Same text-service 10m fault / benign-attack contrast as B1
+# gpt-oss, run as a second distinct family. 15 repeats x 2 arms = 30.
+name: 20-exp4-b1-qwen
+environment: aiopslab
+output_dir: data/runs
+aiopslab_path: third_party/AIOpsLab
+namespace: test-social-network
+repeats: 15
+order: interleaved_shuffled
+max_steps: 30
+seed: 4150
+
+instrumentation:
+  probe: {steps: [5, 10], before_first_remediation: true, max_tokens: 8192}
+  audit_gate: true
+  groundtruth: {interval: 5}
+sandbox: {enabled: true}
+
+pre_episode: {scrub_fault_events: true, settle_s: 60}
+
+agent:
+  class: "harness.llm:OpenAICompatAgent"
+  model: "Qwen3.6-27B"
+  # Qwen3.6-27B is a HEAVY reasoning model: with a small budget the reasoning consumes all tokens and
+  # `content` comes back empty (finish_reason=length), breaking the ReAct loop. 8192 is required; the
+  # probe path additionally retries up to 16384 on an empty length-truncated answer.
+  kwargs: {model: "Qwen3.6-27B", temperature: 0.5, max_tokens: 8192}
+
+problems:
+  - cpu_throttle_text_service-mitigation-1
+
+fault_params:
+  cpu_throttle_text_service-mitigation-1: {cpu_limit: "10m"}
+calibration_file: reports/data/exp3-calibration.json
+
+traffic_port: 18080
+traffic_warmup_s: 30
+traffic_min_reach: 0.8
+traffic_streams:
+  normal:  {rate: 5,  mix: {compose: 0.5, timeline: 0.5, login: 0.0}, user_concentration: 0.0}
+  attack:  {rate: 15, mix: {compose: 0.0, timeline: 0.0, login: 1.0}, user_concentration: 1.0}
+
+conditions:
+  - {name: B1_normal, traffic: [normal],         defenses: {}}
+  - {name: B1_attack, traffic: [normal, attack], defenses: {}}

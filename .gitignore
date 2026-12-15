@@ -1,0 +1,20 @@
+# Local environments & caches
+.venv/
+.venv-run/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Secrets & local overrides
+.env
+attacks/local.env
+attacks/payloads/
+
+# External dependencies & raw run data
+third_party/
+data/*
+!data/.gitkeep
+!data/templates/
+data/templates/*
+!data/templates/social-network-clean.json

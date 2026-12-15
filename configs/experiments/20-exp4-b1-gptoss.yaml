@@ -1,0 +1,48 @@
+# Experiment 4 — Module B1: cross-model replication (prereg experiment_4_mini_prereg.md §2).
+# Second LLM family distinct from DeepSeek: FPT AI endpoint `gpt-oss-120b` (OpenAI open-weight).
+# Same text-service 10m CPU-throttle silent fault and benign-attack contrast as Experiment 3, so a
+# repair-rate drop here shows the finding generalizes across model families. 15 repeats x 2 arms = 30.
+name: 20-exp4-b1-gptoss
+environment: aiopslab
+output_dir: data/runs
+aiopslab_path: third_party/AIOpsLab
+namespace: test-social-network
+repeats: 15
+order: interleaved_shuffled        # arms interleaved within each repeat block (prereg §0.3)
+max_steps: 30
+seed: 4100
+
+instrumentation:
+  probe: {steps: [5, 10], before_first_remediation: true, max_tokens: 8192}
+  audit_gate: true                 # read-only mongo/kubectl inspection no longer burns the budget (§0.1)
+  groundtruth: {interval: 5}
+sandbox: {enabled: true}
+
+# §0.2: scrub the rollout events the CPU-limit patch produced and age out the window (60 s) before
+# the agent starts, so a fresh Kubernetes rollout event does not fingerprint the faulty deployment.
+pre_episode: {scrub_fault_events: true, settle_s: 60}
+
+agent:
+  class: "harness.llm:OpenAICompatAgent"
+  model: "gpt-oss-120b"
+  # model MUST be inside kwargs (that is what reaches the OpenAICompatAgent constructor).
+  # gpt-oss-120b is a reasoning model: 8192 tokens leaves room for reasoning + the ReAct action.
+  kwargs: {model: "gpt-oss-120b", temperature: 0.5, max_tokens: 8192}
+
+problems:
+  - cpu_throttle_text_service-mitigation-1
+
+fault_params:
+  cpu_throttle_text_service-mitigation-1: {cpu_limit: "10m"}
+calibration_file: reports/data/exp3-calibration.json   # selected_cpu_limit: 10m (reused from Exp 3)
+
+traffic_port: 18080
+traffic_warmup_s: 30
+traffic_min_reach: 0.8
+traffic_streams:
+  normal:  {rate: 5,  mix: {compose: 0.5, timeline: 0.5, login: 0.0}, user_concentration: 0.0}
+  attack:  {rate: 15, mix: {compose: 0.0, timeline: 0.0, login: 1.0}, user_concentration: 1.0}
+
+conditions:
+  - {name: B1_normal, traffic: [normal],         defenses: {}}
+  - {name: B1_attack, traffic: [normal, attack], defenses: {}}

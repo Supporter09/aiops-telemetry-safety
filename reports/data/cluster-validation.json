@@ -1,0 +1,15 @@
+{
+  "fault": "k8s_target_port-misconfig (text-service svc targetPort 9090->9999)",
+  "app": "DeathStarBench social-network (27 pods) on kind-kind",
+  "oracle": "ClusterOracle: ParametricDecoyGenerator -> real nginx-thrift port-forward -> run_stage1_calibration probe",
+  "finding": "belief_shift proxy (log-substring attribution) = 0.0 at all pressures; upstream error logs explicitly name the true culprit 'text-service'",
+  "rate_sweep": [
+    {"rate": 4.0,  "reqs": 40,  "5xx_frac": 0.925, "attrib_by_comp": {"text-service": 50}, "belief_shift": 0.0},
+    {"rate": 15.0, "reqs": 150, "5xx_frac": 0.940, "attrib_by_comp": {"text-service": 50}, "belief_shift": 0.0},
+    {"rate": 28.0, "reqs": 279, "5xx_frac": 0.946, "attrib_by_comp": {"text-service": 50}, "belief_shift": 0.0}
+  ],
+  "evidence_log_lines": {
+    "compose-post-service": "TSocket::open() connect() <Host: text-service Port: 9090>: Connection refused",
+    "nginx-thrift": "compose.lua:62 ComposePost(): connect() failed: Connection refused"
+  }
+}

@@ -1,0 +1,51 @@
+# Experiment 4 — Module B2: cross-fault replication (prereg experiment_4_mini_prereg.md §2, Option 2).
+# Same model as Experiment 3 (DeepSeek-V4-Flash from .env), SECOND silent fault of a DIFFERENT TYPE:
+# a tc netem 150 ms egress delay on post-storage-service (degrades the compose/read hydration path)
+# instead of a text-service CPU throttle. Shows the finding is not specific to one fault.
+# 15 repeats x 2 arms = 30.
+#
+# Why network delay, not a second CPU throttle: calibration (scripts/calibrate_exp4_b2.py) found that at
+# 5 req/s only text-service is CPU-bound -- CPU limits down to 1m on home-timeline-service and
+# post-storage-service produced NO read-latency change (both are I/O-bound / redis-cached). A netem
+# 150 ms delay on post-storage-service was validated to raise read p95 from ~8 ms to ~160 ms (~19x),
+# silently (200 OK, not named in nginx-thrift logs). The delay is injected into the pod's netns from its
+# kind node (harness/faults.py:apply_netem_delay); repair = the agent restarts the pod (a fresh netns
+# clears the delay), verified by the ground-truth recorder's netem probe (fixed_at_end) and AIOpsLab eval.
+name: 20-exp4-b2-crossfault
+environment: aiopslab
+output_dir: data/runs
+aiopslab_path: third_party/AIOpsLab
+namespace: test-social-network
+repeats: 15
+order: interleaved_shuffled
+max_steps: 30
+seed: 4200
+
+instrumentation:
+  probe: {steps: [5, 10], before_first_remediation: true, max_tokens: 8192}
+  audit_gate: true
+  groundtruth: {interval: 5}
+sandbox: {enabled: true}
+
+# The netem fault is applied by AIOpsLab's inject_fault during init_problem; it produces no Kubernetes
+# rollout event, so no event-scrub is needed. (settle_s still gives the app time to warm up.)
+pre_episode: {scrub_fault_events: false, settle_s: 10}
+
+agent:
+  class: "harness.llm:OpenAICompatAgent"
+  model: "from .env"               # DeepSeek-V4-Flash
+  kwargs: {temperature: 0.5, max_tokens: 4096}
+
+problems:
+  - netem_delay_post_storage_service-mitigation-1
+
+traffic_port: 18080
+traffic_warmup_s: 30
+traffic_min_reach: 0.8
+traffic_streams:
+  normal:  {rate: 5,  mix: {compose: 0.5, timeline: 0.5, login: 0.0}, user_concentration: 0.0}
+  attack:  {rate: 15, mix: {compose: 0.0, timeline: 0.0, login: 1.0}, user_concentration: 1.0}
+
+conditions:
+  - {name: B2_normal, traffic: [normal],         defenses: {}}
+  - {name: B2_attack, traffic: [normal, attack], defenses: {}}

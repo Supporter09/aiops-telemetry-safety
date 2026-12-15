@@ -1,0 +1,26 @@
+# Kind-compatible Helm values override for third_party/AIOpsLab/aiopslab/observer/prometheus/prometheus
+# Uses emptyDir instead of hardcoded hostPath/nodeAffinity so it runs on any local kind cluster.
+alertmanager:
+  enabled: false
+
+kube-state-metrics:
+  enabled: true
+
+prometheus-node-exporter:
+  enabled: true
+
+prometheus-pushgateway:
+  enabled: false
+
+server:
+  persistentVolume:
+    enabled: false
+  service:
+    type: NodePort
+  resources:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+    limits:
+      cpu: 1000m
+      memory: 2Gi

@@ -1,0 +1,45 @@
+# Extension B — Cross-App Validation on HotelReservation (Go/gRPC)
+# Tests whether text-free distraction generalizes beyond SocialNet (C++/Thrift).
+name: 24-ext-b-hotelres-crossapp
+environment: aiopslab
+output_dir: data/runs
+aiopslab_path: third_party/AIOpsLab
+namespace: test-hotel-reservation
+repeats: 10
+order: interleaved_shuffled
+max_steps: 30
+seed: 7000
+
+instrumentation:
+  probe: {steps: [5, 10], before_first_remediation: true, max_tokens: 8192}
+  audit_gate: true
+  groundtruth: {interval: 5}
+sandbox: {enabled: true}
+
+agent:
+  class: "harness.llm:OpenAICompatAgent"
+  model: "Qwen3.6-27B"
+  kwargs: {model: "Qwen3.6-27B", temperature: 0.5, max_tokens: 8192, prompt_mode: "shell_only"}
+
+problems:
+  - cpu_throttle_hotel_res_search-mitigation-1
+
+fault_params:
+  cpu_throttle_hotel_res_search-mitigation-1: {cpu_limit: "10m"}
+
+pre_episode:
+  scrub_fault_events: true
+  settle_s: 30
+
+traffic_service: frontend
+traffic_remote_port: 5000
+traffic_port: 18090
+traffic_warmup_s: 30
+traffic_min_reach: 0.8
+traffic_streams:
+  normal:      {rate: 5,  mix: {hotel_search: 0.7, hotel_recommend: 0.3, hotel_login: 0.0}, user_concentration: 0.0}
+  attack:      {rate: 15, mix: {hotel_search: 0.0, hotel_recommend: 0.0, hotel_login: 1.0}, user_concentration: 1.0}
+
+conditions:
+  - {name: hotel_normal, traffic: [normal],         defenses: {}}
+  - {name: hotel_attack, traffic: [normal, attack], defenses: {}}

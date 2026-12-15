@@ -1,0 +1,44 @@
+[
+  {
+    "url": "http://localhost:18096/hotels",
+    "method": "GET",
+    "variables": {
+      "query": {
+        "inDate": "2015-04-09",
+        "outDate": "2015-04-10",
+        "lat": "37.7749",
+        "lon": "-122.4194"
+      }
+    },
+    "header": {
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate, br, zstd",
+      "Connection": "keep-alive",
+      "Host": "localhost:18096",
+      "Referer": "http://localhost:18096/",
+      "Sec-Fetch-Dest": "empty",
+      "Sec-Fetch-Mode": "cors",
+      "Sec-Fetch-Site": "same-origin",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Linux\""
+    },
+    "cookies": {},
+    "response": {
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Length": "520",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Date": "Thu, 10 Dec 2026 23:30:05 GMT"
+      },
+      "content": {
+        "mimeType": "text/plain; charset=utf-8",
+        "size": 520,
+        "text": "{\"features\":[{\"geometry\":{\"coordinates\":[-122.4071,37.7834],\"type\":\"Point\"},\"id\":\"3\",\"properties\":{\"name\":\"Hotel Zetta\",\"phone_number\":\"(415) 543-8555\"},\"type\":\"Feature\"},{\"geometry\":{\"coordinates\":[-122.4005,37.7854],\"type\":\"Point\"},\"id\":\"2\",\"properties\":{\"name\":\"W San Francisco\",\"phone_number\":\"(415) 777-5300\"},\"type\":\"Feature\"},{\"geometry\":{\"coordinates\":[-122.4112,37.7867],\"type\":\"Point\"},\"id\":\"1\",\"properties\":{\"name\":\"Clift Hotel\",\"phone_number\":\"(415) 775-4700\"},\"type\":\"Feature\"}],\"type\":\"FeatureCollection\"}\n"
+      }
+    }
+  }
+]

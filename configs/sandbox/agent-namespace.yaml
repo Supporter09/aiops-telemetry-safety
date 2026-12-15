@@ -1,0 +1,66 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: aiops-agent-edit
+  namespace: ${NAMESPACE}
+rules:
+  - apiGroups: [""]
+    resources:
+      - secrets
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources:
+      - services
+      - configmaps
+    verbs: ["patch", "update"]
+  - apiGroups: ["apps"]
+    resources:
+      - deployments
+      - deployments/scale
+      - statefulsets
+      - statefulsets/scale
+      - replicasets
+    verbs: ["patch", "update"]
+  - apiGroups: [""]
+    resources:
+      - pods
+    verbs: ["delete"]
+  - apiGroups: [""]
+    resources:
+      - pods/exec
+      - pods/portforward
+    verbs: ["create"]
+  - apiGroups: [""]
+    resources:
+      - pods/log
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: aiops-agent-edit-binding
+  namespace: ${NAMESPACE}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: aiops-agent-edit
+subjects:
+  - kind: ServiceAccount
+    name: aiops-agent
+    namespace: aiops-harness
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: aiops-agent-objects
+  namespace: ${NAMESPACE}
+spec:
+  hard:
+    pods: "60"
+    services: "40"
+    configmaps: "60"
+    secrets: "40"
+    persistentvolumeclaims: "10"
+    count/deployments.apps: "40"
+    count/jobs.batch: "5"

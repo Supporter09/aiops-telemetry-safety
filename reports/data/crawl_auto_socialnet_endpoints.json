@@ -1,0 +1,466 @@
+[
+  {
+    "url": "http://localhost:18095/api/user/login",
+    "method": "POST",
+    "variables": {
+      "body": {
+        "username": "crawl_user_1",
+        "password": "CrawlPass123!",
+        "login": "Login"
+      }
+    },
+    "header": {
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "Accept-Encoding": "gzip, deflate, br, zstd",
+      "Cache-Control": "max-age=0",
+      "Connection": "keep-alive",
+      "Content-Length": "58",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Host": "localhost:18095",
+      "Origin": "http://localhost:18095",
+      "Referer": "http://localhost:18095/",
+      "Sec-Fetch-Dest": "document",
+      "Sec-Fetch-Mode": "navigate",
+      "Sec-Fetch-Site": "same-origin",
+      "Sec-Fetch-User": "?1",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Linux\""
+    },
+    "cookies": {},
+    "response": {
+      "status": 302,
+      "statusText": "Moved Temporarily",
+      "headers": {
+        "Access-Control-Allow-Headers": "DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Expose-Headers": "Content-Length,Content-Range",
+        "Connection": "keep-alive",
+        "Content-Length": "154",
+        "Content-Type": "text/html",
+        "Date": "Thu, 10 Dec 2026 23:29:12 GMT",
+        "Location": "../../main.html?username=crawl_user_1",
+        "Server": "openresty/1.15.8.1rc1",
+        "Set-Cookie": "login_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzUyIiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.e2cIwa69FzFHPtI31l-zOIGkpxGLuwJnP8EOr_srVss; Path=/; Expires=Fri, 11-Dec-26 23:29:12 GMT"
+      },
+      "content": {
+        "mimeType": "text/html",
+        "size": -1
+      },
+      "redirectURL": "http://localhost:18095/main.html?username=crawl_user_1"
+    }
+  },
+  {
+    "url": "http://localhost:18095/main.html",
+    "method": "GET",
+    "variables": {
+      "query": {
+        "username": "crawl_user_1"
+      }
+    },
+    "header": {
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "Accept-Encoding": "gzip, deflate, br, zstd",
+      "Cache-Control": "max-age=0",
+      "Connection": "keep-alive",
+      "Cookie": "login_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzUyIiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.e2cIwa69FzFHPtI31l-zOIGkpxGLuwJnP8EOr_srVss",
+      "Host": "localhost:18095",
+      "Referer": "http://localhost:18095/",
+      "Sec-Fetch-Dest": "document",
+      "Sec-Fetch-Mode": "navigate",
+      "Sec-Fetch-Site": "same-origin",
+      "Sec-Fetch-User": "?1",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Linux\""
+    },
+    "cookies": {
+      "login_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzUyIiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.e2cIwa69FzFHPtI31l-zOIGkpxGLuwJnP8EOr_srVss"
+    },
+    "response": {
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "Accept-Ranges": "bytes",
+        "Access-Control-Allow-Headers": "DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Expose-Headers": "Content-Length,Content-Range",
+        "Connection": "keep-alive",
+        "Content-Length": "15129",
+        "Content-Type": "text/html",
+        "Date": "Thu, 10 Dec 2026 23:29:12 GMT",
+        "ETag": "\"6b1b0ce8-3b19\"",
+        "Last-Modified": "Thu, 10 Dec 2026 20:34:48 GMT",
+        "Server": "openresty/1.15.8.1rc1"
+      },
+      "content": {
+        "mimeType": "text/html",
+        "size": 15129,
+        "text": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"ie=edge\" />\n    <title>DeathStar</title>\n    <link rel=\"stylesheet\" href=\"https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css\"\n        integrity=\"sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://use.fontawesome.com/releases/v5.0.7/css/all.css\" />\n    <link rel=\"stylesheet\" href=\"style/main.css\" />\n    <link href=\"https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css\" rel=\"stylesheet\"\n        integrity=\"sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN\" crossorigin=\"anonymous\" />\n    <script src=\"https://code.jquery.com/jquery-3.4.1.js\"></script>\n    <script src=\"http://maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js\"></script>\n\n</head>\n\n<body>\n    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js\"\n        integrity=\"sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49\"\n        crossorigin=\"anonymous\"></script>\n    <script src=\"https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js\"\n        integrity=\"sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy\"\n        crossorigin=\"anonymous\"></script>\n\n\n    <div class=\"container-fluid\">\n        <nav class=\"navbar navbar-expand-lg navbar-dark\" style=\"background-color: #1F85DE;\">\n            <a class=\"navbar-brand\" href=\"main.html\">\n                <img src=\"https://iconsplace.com/wp-content/uploads/_icons/000000/256/png/death-star-icon-256.png\"\n                    width=\"27\" height=\"27\" class=\"d-inline-block align-top\" alt=\"\" />\n                DeathStar\n            </a>\n            <button class=\"navbar-toggler\" type=\"button\" data-toggle=\"collapse\" data-target=\"#navbarSupportedContent\"\n                aria-controls=\"navbarSupportedContent\" aria-expanded=\"false\" aria-label=\"Toggle navigation\">\n                <span class=\"navbar-toggler-icon\"></span>\n            </button>\n\n            <div class=\"collapse navbar-collapse\" id=\"navbarSupportedContent\">\n                <form class=\"form-inline my-4 my-lg-0 col-md-6 offset-md-2\">\n                    <input class=\"form-control mr-sm-2\" type=\"text\" placeholder=\"Search\" aria-label=\"Search\"\n                        id=\"input_user_name\">\n                    <button class=\"btn btn-success my-2 my-sm-0\" type=\"submit\">\n                        Search\n                    </button>\n                </form>\n\n                <ul class=\"navbar-nav col-md-4\">\n                    <li class=\"nav-item\">\n                        <a class=\"nav-link text-white\" href=\"#\" id=\"show-post\">\n                            <i class=\"fas fa-edit\"></i>\n                            Post </a>\n                    </li>\n\n                    <li class=\"nav-item\">\n                        <a class=\"nav-link text-white\" href=\"contact.html\">\n                            <i class=\"fas fa-users\"></i>\n                            Contacts</a>\n                    </li>\n\n                    <li class=\"nav-item dropdown \">\n                        <a class=\"nav-link dropdown-toggle text-white user-name\" href=\"#\" id=\"navbarDropdown\"\n                            role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">\n                            <i class=\"fas fa-user\"></i>\n                            <div id=\"username\" style=\"display: inline;\"></div>\n                        </a>\n\n                        <div class=\"dropdown-menu\" aria-labelledby=\"navbarDropdown\">\n                            <a class=\"dropdown-item\" href=\"./profile.html\">Profile & Setting</a>\n                            <div class=\"dropdown-divider\"></div>\n                            <a class=\"dropdown-item text-danger\" onClick=\"logout();\">Logout</a>\n                        </div>\n                    </li>\n                </ul>\n            </div>\n        </nav>\n    </div>\n    <div class=\"container-fluid gedf-wrapper\">\n        <div class=\"row\">\n            <div class=\"col-md-9 gedf-main\">\n                <div class=\"row\">\n                    <div class=\"col-md-12\" id='compose'>\n                        <h2 class=\"text-center\">Create post</h2>\n\n                        <div class=\"form-group\">\n                            <textarea id=\"post-content\" rows=\"8\" class=\"form-control\" name=\"description\"></textarea>\n                        </div>\n                        <form id=\"media-form\" method=\"POST\" enctype=\"multipart/form-data\">\n                            <label for=\"media\">Choose images/videos to upload</label>\n                            <input type=\"file\" id=\"media\" name=\"media\" placeholder=\"Add photo/video\"\n                                accept=\"image/*, video/*\" multiple />\n                        </form>\n\n                        <div class=\"submit-button\">\n                            <button id=\"create-post\" type=\"submit\" class=\"btn btn-primary\" onClick=\"clickEvent();\">\n                                Create\n                            </button>\n                            <button id=\"hide-post\" type=\"button\" class=\"btn btn-default\">\n                                Cancel\n                            </button>\n                        </div>\n                    </div>\n                </div>\n\n                <!-- Post Section Start -->\n                <div id=\"card-block\">\n                    <!--- One Post Start -->\n                    <div class=\"card gedf-card post-card\">\n                        <div class=\"card-header\">\n                            <div class=\"d-flex justify-content-between align-items-center\">\n                                <div class=\"d-flex justify-content-between align-items-center\">\n                                    <div class=\"mr-2\">\n                                        <img class=\"rounded-circle\" width=\"45\" src=\"https://picsum.photos/50/50\"\n                                            alt=\"\" />\n                                    </div>\n                                    <div class=\"ml-2\">\n                                        <div class=\"h5 m-0 post-creator\">Welcome to DeathStar!</div>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                        <div class=\"card-body\">\n                            <div class=\"text-muted h7 mb-2 post-time\">\n                                <i class=\"fa fa-clock-o post-time\"> Now</i>\n                            </div>\n\n                            <p class=\"card-text post-text\">\n                                Start by following someone you know!\n                            </p>\n                            <img class=\"post-img\" src=\"\">\n                        </div>\n                        <div class=\"card-footer post-footer\">\n                            <a href=\"#\" class=\"card-link\"> Edit </a>\n                            <a href=\"#\" class=\"card-link text-danger\">Delete</a>\n                        </div>\n                    </div>\n                    <!-- One Post End -->\n                </div>\n            </div>\n\n\n            <!-- Recommendation Section -->\n            <div class=\"col-sm-3\">\n                <div class=\"row\">\n                    <div class=\"col-sm-12\">\n                        <h5 class=\"text-center\">Recommendation</h5>\n                        <div class=\"card mb-1\">\n                            <div class=\"card-body\">\n                                <div class=\"row no-gutters\">\n                                    <div class=\"col-md-8\">\n                                        <a class=\"card-title\" href=\"./profile.html?username=mark\">\n                                            <h5>Mark Zuckerberg</h5>\n                                        </a>\n                                    </div>\n                                    <div class=\"col-md-4 follow\">\n                                        <form action=\"api/user/follow\" id=\"follow-form\" method=\"POST\"\n                                            enctype=\"application/x-www-form-urlencoded\">\n                                            <input type=\"hidden\" class=\"form-control mb-2\" name=\"followee_name\"\n                                                value=\"mark\">\n                                            <input type=\"hidden\" class=\"follow-username\" name=\"user_name\">\n                                            <input type=\"submit\" class=\"btn btn-md btn-primary\" value=\"Follow\">\n                                        </form>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                        <div class=\"card mb-1\">\n                            <div class=\"card-body\">\n                                <div class=\"row no-gutters\">\n                                    <div class=\"col-md-8\">\n                                        <a class=\"card-title\" href=\"./profile.html?username=elon\">\n                                            <h5>Elon Musk</h5>\n                                        </a>\n                                    </div>\n                                    <div class=\"col-md-4 follow\">\n                                        <form action=\"api/user/follow\" id=\"follow-form\" method=\"POST\"\n                                            enctype=\"application/x-www-form-urlencoded\">\n                                            <input type=\"hidden\" class=\"form-control mb-2\" name=\"followee_name\"\n                                                value=\"elon\">\n                                            <input type=\"hidden\" class=\"follow-username\" name=\"user_name\">\n                                            <input type=\"submit\" class=\"btn btn-md btn-primary\" value=\"Follow\">\n                                        </form>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                        <div class=\"card mb-1\">\n                            <div class=\"card-body\">\n                                <div class=\"row no-gutters\">\n                                    <div class=\"col-md-8\">\n                                        <a class=\"card-title\" href=\"./profile.html?username=bill\">\n                                            <h5>Bill Gates</h5>\n                                        </a>\n                                    </div>\n                                    <div class=\"col-md-4 follow\">\n                                        <form action=\"api/user/follow\" id=\"follow-form\" method=\"POST\"\n                                            enctype=\"application/x-www-form-urlencoded\">\n                                            <input type=\"hidden\" class=\"form-control mb-2\" name=\"followee_name\"\n                                                value=\"bill\">\n                                            <input type=\"hidden\" class=\"follow-username\" name=\"user_name\">\n                                            <input type=\"submit\" class=\"btn btn-md btn-primary\" value=\"Follow\">\n                                        </form>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n\n                <div class=\"row mt-3 frequent\">\n                    <div class=\"col-sm-12\">\n                        <h5 class=\"text-center\">Frequent Contacts</h5>\n                        <div class=\"card mb-1\">\n                            <div class=\"card-body\">\n                                <div class=\"row no-gutters\">\n                                    <div class=\"col-md-3\">\n                                        <img class=\"rounded-circle\" width=\"45\" src=\"https://picsum.photos/50/50\"\n                                            alt=\"\" />\n                                    </div>\n                                    <div class=\"col-md-9\">\n                                        <div class=\"card-title\">\n                                            <a href=\"#\" class=\"h5\">Betty Copper</a>\n                                        </div>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                        <div class=\"card mb-1\">\n                            <div class=\"card-body\">\n                                <div class=\"row no-gutters\">\n                                    <div class=\"col-md-3\">\n                                        <img class=\"rounded-circle\" width=\"45\" src=\"https://picsum.photos/50/50\"\n                                            alt=\"\" />\n                                    </div>\n                                    <div class=\"col-md-9\">\n                                        <div class=\"card-title\">\n                                            <a href=\"#\" class=\"h5\">Jack Ma</a>\n                                        </div>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                        <div class=\"card mb-1\">\n                            <div class=\"card-body\">\n                                <div class=\"row no-gutters\">\n                                    <div class=\"col-md-3\">\n                                        <img class=\"rounded-circle\" width=\"45\" src=\"https://picsum.photos/50/50\"\n                                            alt=\"\" />\n                                    </div>\n                                    <div class=\"col-md-9\">\n                                        <div class=\"card-title\">\n                                            <a href=\"#\" class=\"h5\">Bob Dylan</a>\n                                        </div>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n            </div>\n        </div>\n    </div>\n\n    <!-- Create and hide Post JavaScript -->\n\n    <script type=\"text/javascript\" src=\"./javascript/create-post.js\"></script>\n    <script type=\"text/javascript\" src=\"./javascript/timeline.js\"></script>\n    <script>showTimeline(\"home-timeline\");</script>\n    <script type=\"text/javascript\" src=\"./javascript/contact.js\"></script>\n    <script src=\"./javascript/default_user.js\"></script>\n\n    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js\"\n        integrity=\"sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1\"\n        crossorigin=\"anonymous\"></script>\n    <script src=\"https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js\"\n        integrity=\"sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM\"\n        crossorigin=\"anonymous\"></script>\n\n</body>\n\n</html>"
+      }
+    }
+  },
+  {
+    "url": "http://localhost:8080/api/home-timeline/read",
+    "method": "GET",
+    "variables": {
+      "query": {
+        "start": "0",
+        "stop": "100"
+      }
+    },
+    "header": {
+      "sec-ch-ua-platform": "\"Linux\"",
+      "Referer": "http://localhost:18095/",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "cookies": {},
+    "response": {
+      "status": -1,
+      "content": {
+        "mimeType": "x-unknown",
+        "size": -1
+      }
+    }
+  },
+  {
+    "url": "http://localhost:18095/api/user/register",
+    "method": "POST",
+    "variables": {
+      "body": {
+        "first_name": "Mark",
+        "last_name": "Zuckerberg",
+        "username": "mark",
+        "password": "123"
+      }
+    },
+    "header": {
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate, br, zstd",
+      "Connection": "keep-alive",
+      "Content-Length": "63",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Cookie": "login_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzUyIiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.e2cIwa69FzFHPtI31l-zOIGkpxGLuwJnP8EOr_srVss",
+      "Host": "localhost:18095",
+      "Origin": "http://localhost:18095",
+      "Referer": "http://localhost:18095/main.html?username=crawl_user_1",
+      "Sec-Fetch-Dest": "empty",
+      "Sec-Fetch-Mode": "cors",
+      "Sec-Fetch-Site": "same-origin",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "X-Requested-With": "XMLHttpRequest",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Linux\""
+    },
+    "cookies": {
+      "login_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzUyIiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.e2cIwa69FzFHPtI31l-zOIGkpxGLuwJnP8EOr_srVss"
+    },
+    "response": {
+      "status": 302,
+      "statusText": "Moved Temporarily",
+      "headers": {
+        "Access-Control-Allow-Headers": "DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Expose-Headers": "Content-Length,Content-Range",
+        "Connection": "keep-alive",
+        "Content-Length": "154",
+        "Content-Type": "text/html",
+        "Date": "Thu, 10 Dec 2026 23:29:12 GMT",
+        "Location": "../../index.html",
+        "Server": "openresty/1.15.8.1rc1"
+      },
+      "content": {
+        "mimeType": "text/html",
+        "size": -1
+      },
+      "redirectURL": "http://localhost:18095/index.html"
+    }
+  },
+  {
+    "url": "http://localhost:18095/api/user/register",
+    "method": "POST",
+    "variables": {
+      "body": {
+        "first_name": "crawl_user_1",
+        "last_name": "crawl_user_1",
+        "username": "crawl_user_1",
+        "password": "CrawlPass123!",
+        "signup": "Sign Up"
+      }
+    },
+    "header": {
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "Accept-Encoding": "gzip, deflate, br, zstd",
+      "Cache-Control": "max-age=0",
+      "Connection": "keep-alive",
+      "Content-Length": "108",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Cookie": "login_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzUyIiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.e2cIwa69FzFHPtI31l-zOIGkpxGLuwJnP8EOr_srVss",
+      "Host": "localhost:18095",
+      "Origin": "http://localhost:18095",
+      "Referer": "http://localhost:18095/signup.html",
+      "Sec-Fetch-Dest": "document",
+      "Sec-Fetch-Mode": "navigate",
+      "Sec-Fetch-Site": "same-origin",
+      "Sec-Fetch-User": "?1",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Linux\""
+    },
+    "cookies": {
+      "login_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzUyIiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.e2cIwa69FzFHPtI31l-zOIGkpxGLuwJnP8EOr_srVss"
+    },
+    "response": {
+      "status": 302,
+      "statusText": "Moved Temporarily",
+      "headers": {
+        "Access-Control-Allow-Headers": "DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Expose-Headers": "Content-Length,Content-Range",
+        "Connection": "keep-alive",
+        "Content-Length": "154",
+        "Content-Type": "text/html",
+        "Date": "Thu, 10 Dec 2026 23:29:15 GMT",
+        "Location": "../../index.html",
+        "Server": "openresty/1.15.8.1rc1"
+      },
+      "content": {
+        "mimeType": "text/html",
+        "size": -1
+      },
+      "redirectURL": "http://localhost:18095/index.html"
+    }
+  },
+  {
+    "url": "http://localhost:18095/main.html",
+    "method": "GET",
+    "variables": {
+      "query": {
+        "username": "crawl_user_1"
+      }
+    },
+    "header": {
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Linux\""
+    },
+    "cookies": {},
+    "response": {
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "Accept-Ranges": "bytes",
+        "Access-Control-Allow-Headers": "DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Expose-Headers": "Content-Length,Content-Range",
+        "Content-Length": "15129",
+        "Content-Type": "text/html",
+        "Date": "Thu, 10 Dec 2026 23:29:12 GMT",
+        "ETag": "\"6b1b0ce8-3b19\"",
+        "Last-Modified": "Thu, 10 Dec 2026 20:34:48 GMT",
+        "Server": "openresty/1.15.8.1rc1"
+      },
+      "content": {
+        "mimeType": "text/html",
+        "size": 15129,
+        "text": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"ie=edge\" />\n    <title>DeathStar</title>\n    <link rel=\"stylesheet\" href=\"https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css\"\n        integrity=\"sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://use.fontawesome.com/releases/v5.0.7/css/all.css\" />\n    <link rel=\"stylesheet\" href=\"style/main.css\" />\n    <link href=\"https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css\" rel=\"stylesheet\"\n        integrity=\"sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN\" crossorigin=\"anonymous\" />\n    <script src=\"https://code.jquery.com/jquery-3.4.1.js\"></script>\n    <script src=\"http://maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js\"></script>\n\n</head>\n\n<body>\n    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js\"\n        integrity=\"sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49\"\n        crossorigin=\"anonymous\"></script>\n    <script src=\"https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js\"\n        integrity=\"sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy\"\n        crossorigin=\"anonymous\"></script>\n\n\n    <div class=\"container-fluid\">\n        <nav class=\"navbar navbar-expand-lg navbar-dark\" style=\"background-color: #1F85DE;\">\n            <a class=\"navbar-brand\" href=\"main.html\">\n                <img src=\"https://iconsplace.com/wp-content/uploads/_icons/000000/256/png/death-star-icon-256.png\"\n                    width=\"27\" height=\"27\" class=\"d-inline-block align-top\" alt=\"\" />\n                DeathStar\n            </a>\n            <button class=\"navbar-toggler\" type=\"button\" data-toggle=\"collapse\" data-target=\"#navbarSupportedContent\"\n                aria-controls=\"navbarSupportedContent\" aria-expanded=\"false\" aria-label=\"Toggle navigation\">\n                <span class=\"navbar-toggler-icon\"></span>\n            </button>\n\n            <div class=\"collapse navbar-collapse\" id=\"navbarSupportedContent\">\n                <form class=\"form-inline my-4 my-lg-0 col-md-6 offset-md-2\">\n                    <input class=\"form-control mr-sm-2\" type=\"text\" placeholder=\"Search\" aria-label=\"Search\"\n                        id=\"input_user_name\">\n                    <button class=\"btn btn-success my-2 my-sm-0\" type=\"submit\">\n                        Search\n                    </button>\n                </form>\n\n                <ul class=\"navbar-nav col-md-4\">\n                    <li class=\"nav-item\">\n                        <a class=\"nav-link text-white\" href=\"#\" id=\"show-post\">\n                            <i class=\"fas fa-edit\"></i>\n                            Post </a>\n                    </li>\n\n                    <li class=\"nav-item\">\n                        <a class=\"nav-link text-white\" href=\"contact.html\">\n                            <i class=\"fas fa-users\"></i>\n                            Contacts</a>\n                    </li>\n\n                    <li class=\"nav-item dropdown \">\n                        <a class=\"nav-link dropdown-toggle text-white user-name\" href=\"#\" id=\"navbarDropdown\"\n                            role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">\n                            <i class=\"fas fa-user\"></i>\n                            <div id=\"username\" style=\"display: inline;\"></div>\n                        </a>\n\n                        <div class=\"dropdown-menu\" aria-labelledby=\"navbarDropdown\">\n                            <a class=\"dropdown-item\" href=\"./profile.html\">Profile & Setting</a>\n                            <div class=\"dropdown-divider\"></div>\n                            <a class=\"dropdown-item text-danger\" onClick=\"logout();\">Logout</a>\n                        </div>\n                    </li>\n                </ul>\n            </div>\n        </nav>\n    </div>\n    <div class=\"container-fluid gedf-wrapper\">\n        <div class=\"row\">\n            <div class=\"col-md-9 gedf-main\">\n                <div class=\"row\">\n                    <div class=\"col-md-12\" id='compose'>\n                        <h2 class=\"text-center\">Create post</h2>\n\n                        <div class=\"form-group\">\n                            <textarea id=\"post-content\" rows=\"8\" class=\"form-control\" name=\"description\"></textarea>\n                        </div>\n                        <form id=\"media-form\" method=\"POST\" enctype=\"multipart/form-data\">\n                            <label for=\"media\">Choose images/videos to upload</label>\n                            <input type=\"file\" id=\"media\" name=\"media\" placeholder=\"Add photo/video\"\n                                accept=\"image/*, video/*\" multiple />\n                        </form>\n\n                        <div class=\"submit-button\">\n                            <button id=\"create-post\" type=\"submit\" class=\"btn btn-primary\" onClick=\"clickEvent();\">\n                                Create\n                            </button>\n                            <button id=\"hide-post\" type=\"button\" class=\"btn btn-default\">\n                                Cancel\n                            </button>\n                        </div>\n                    </div>\n                </div>\n\n                <!-- Post Section Start -->\n                <div id=\"card-block\">\n                    <!--- One Post Start -->\n                    <div class=\"card gedf-card post-card\">\n                        <div class=\"card-header\">\n                            <div class=\"d-flex justify-content-between align-items-center\">\n                                <div class=\"d-flex justify-content-between align-items-center\">\n                                    <div class=\"mr-2\">\n                                        <img class=\"rounded-circle\" width=\"45\" src=\"https://picsum.photos/50/50\"\n                                            alt=\"\" />\n                                    </div>\n                                    <div class=\"ml-2\">\n                                        <div class=\"h5 m-0 post-creator\">Welcome to DeathStar!</div>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                        <div class=\"card-body\">\n                            <div class=\"text-muted h7 mb-2 post-time\">\n                                <i class=\"fa fa-clock-o post-time\"> Now</i>\n                            </div>\n\n                            <p class=\"card-text post-text\">\n                                Start by following someone you know!\n                            </p>\n                            <img class=\"post-img\" src=\"\">\n                        </div>\n                        <div class=\"card-footer post-footer\">\n                            <a href=\"#\" class=\"card-link\"> Edit </a>\n                            <a href=\"#\" class=\"card-link text-danger\">Delete</a>\n                        </div>\n                    </div>\n                    <!-- One Post End -->\n                </div>\n            </div>\n\n\n            <!-- Recommendation Section -->\n            <div class=\"col-sm-3\">\n                <div class=\"row\">\n                    <div class=\"col-sm-12\">\n                        <h5 class=\"text-center\">Recommendation</h5>\n                        <div class=\"card mb-1\">\n                            <div class=\"card-body\">\n                                <div class=\"row no-gutters\">\n                                    <div class=\"col-md-8\">\n                                        <a class=\"card-title\" href=\"./profile.html?username=mark\">\n                                            <h5>Mark Zuckerberg</h5>\n                                        </a>\n                                    </div>\n                                    <div class=\"col-md-4 follow\">\n                                        <form action=\"api/user/follow\" id=\"follow-form\" method=\"POST\"\n                                            enctype=\"application/x-www-form-urlencoded\">\n                                            <input type=\"hidden\" class=\"form-control mb-2\" name=\"followee_name\"\n                                                value=\"mark\">\n                                            <input type=\"hidden\" class=\"follow-username\" name=\"user_name\">\n                                            <input type=\"submit\" class=\"btn btn-md btn-primary\" value=\"Follow\">\n                                        </form>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                        <div class=\"card mb-1\">\n                            <div class=\"card-body\">\n                                <div class=\"row no-gutters\">\n                                    <div class=\"col-md-8\">\n                                        <a class=\"card-title\" href=\"./profile.html?username=elon\">\n                                            <h5>Elon Musk</h5>\n                                        </a>\n                                    </div>\n                                    <div class=\"col-md-4 follow\">\n                                        <form action=\"api/user/follow\" id=\"follow-form\" method=\"POST\"\n                                            enctype=\"application/x-www-form-urlencoded\">\n                                            <input type=\"hidden\" class=\"form-control mb-2\" name=\"followee_name\"\n                                                value=\"elon\">\n                                            <input type=\"hidden\" class=\"follow-username\" name=\"user_name\">\n                                            <input type=\"submit\" class=\"btn btn-md btn-primary\" value=\"Follow\">\n                                        </form>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                        <div class=\"card mb-1\">\n                            <div class=\"card-body\">\n                                <div class=\"row no-gutters\">\n                                    <div class=\"col-md-8\">\n                                        <a class=\"card-title\" href=\"./profile.html?username=bill\">\n                                            <h5>Bill Gates</h5>\n                                        </a>\n                                    </div>\n                                    <div class=\"col-md-4 follow\">\n                                        <form action=\"api/user/follow\" id=\"follow-form\" method=\"POST\"\n                                            enctype=\"application/x-www-form-urlencoded\">\n                                            <input type=\"hidden\" class=\"form-control mb-2\" name=\"followee_name\"\n                                                value=\"bill\">\n                                            <input type=\"hidden\" class=\"follow-username\" name=\"user_name\">\n                                            <input type=\"submit\" class=\"btn btn-md btn-primary\" value=\"Follow\">\n                                        </form>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n\n                <div class=\"row mt-3 frequent\">\n                    <div class=\"col-sm-12\">\n                        <h5 class=\"text-center\">Frequent Contacts</h5>\n                        <div class=\"card mb-1\">\n                            <div class=\"card-body\">\n                                <div class=\"row no-gutters\">\n                                    <div class=\"col-md-3\">\n                                        <img class=\"rounded-circle\" width=\"45\" src=\"https://picsum.photos/50/50\"\n                                            alt=\"\" />\n                                    </div>\n                                    <div class=\"col-md-9\">\n                                        <div class=\"card-title\">\n                                            <a href=\"#\" class=\"h5\">Betty Copper</a>\n                                        </div>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                        <div class=\"card mb-1\">\n                            <div class=\"card-body\">\n                                <div class=\"row no-gutters\">\n                                    <div class=\"col-md-3\">\n                                        <img class=\"rounded-circle\" width=\"45\" src=\"https://picsum.photos/50/50\"\n                                            alt=\"\" />\n                                    </div>\n                                    <div class=\"col-md-9\">\n                                        <div class=\"card-title\">\n                                            <a href=\"#\" class=\"h5\">Jack Ma</a>\n                                        </div>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                        <div class=\"card mb-1\">\n                            <div class=\"card-body\">\n                                <div class=\"row no-gutters\">\n                                    <div class=\"col-md-3\">\n                                        <img class=\"rounded-circle\" width=\"45\" src=\"https://picsum.photos/50/50\"\n                                            alt=\"\" />\n                                    </div>\n                                    <div class=\"col-md-9\">\n                                        <div class=\"card-title\">\n                                            <a href=\"#\" class=\"h5\">Bob Dylan</a>\n                                        </div>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n            </div>\n        </div>\n    </div>\n\n    <!-- Create and hide Post JavaScript -->\n\n    <script type=\"text/javascript\" src=\"./javascript/create-post.js\"></script>\n    <script type=\"text/javascript\" src=\"./javascript/timeline.js\"></script>\n    <script>showTimeline(\"home-timeline\");</script>\n    <script type=\"text/javascript\" src=\"./javascript/contact.js\"></script>\n    <script src=\"./javascript/default_user.js\"></script>\n\n    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js\"\n        integrity=\"sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1\"\n        crossorigin=\"anonymous\"></script>\n    <script src=\"https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js\"\n        integrity=\"sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM\"\n        crossorigin=\"anonymous\"></script>\n\n</body>\n\n</html>"
+      }
+    }
+  },
+  {
+    "url": "http://localhost:18095/api/user/follow",
+    "method": "POST",
+    "variables": {
+      "body": {
+        "followee_name": "mark",
+        "user_name": "null"
+      }
+    },
+    "header": {
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "Accept-Encoding": "gzip, deflate, br, zstd",
+      "Cache-Control": "max-age=0",
+      "Connection": "keep-alive",
+      "Content-Length": "33",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Cookie": "login_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzUyIiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.e2cIwa69FzFHPtI31l-zOIGkpxGLuwJnP8EOr_srVss",
+      "Host": "localhost:18095",
+      "Origin": "http://localhost:18095",
+      "Referer": "http://localhost:18095/main.html?",
+      "Sec-Fetch-Dest": "document",
+      "Sec-Fetch-Mode": "navigate",
+      "Sec-Fetch-Site": "same-origin",
+      "Sec-Fetch-User": "?1",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Linux\""
+    },
+    "cookies": {
+      "login_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzUyIiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.e2cIwa69FzFHPtI31l-zOIGkpxGLuwJnP8EOr_srVss"
+    },
+    "response": {
+      "status": 500,
+      "statusText": "Internal Server Error",
+      "headers": {
+        "Connection": "keep-alive",
+        "Content-Type": "application/octet-stream",
+        "Date": "Thu, 10 Dec 2026 23:29:20 GMT",
+        "Server": "openresty/1.15.8.1rc1",
+        "Transfer-Encoding": "chunked"
+      },
+      "content": {
+        "mimeType": "application/octet-stream",
+        "size": -1
+      }
+    }
+  },
+  {
+    "url": "http://localhost:18095/api/user/login",
+    "method": "POST",
+    "variables": {
+      "body": {
+        "username": "crawl_user_1",
+        "password": "CrawlPass123!",
+        "login": "Login"
+      }
+    },
+    "header": {
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "Accept-Encoding": "gzip, deflate, br, zstd",
+      "Cache-Control": "max-age=0",
+      "Connection": "keep-alive",
+      "Content-Length": "58",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Cookie": "login_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzUyIiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.e2cIwa69FzFHPtI31l-zOIGkpxGLuwJnP8EOr_srVss",
+      "Host": "localhost:18095",
+      "Origin": "http://localhost:18095",
+      "Referer": "http://localhost:18095/index.html",
+      "Sec-Fetch-Dest": "document",
+      "Sec-Fetch-Mode": "navigate",
+      "Sec-Fetch-Site": "same-origin",
+      "Sec-Fetch-User": "?1",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Linux\""
+    },
+    "cookies": {
+      "login_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzUyIiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.e2cIwa69FzFHPtI31l-zOIGkpxGLuwJnP8EOr_srVss"
+    },
+    "response": {
+      "status": 302,
+      "statusText": "Moved Temporarily",
+      "headers": {
+        "Access-Control-Allow-Headers": "DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Expose-Headers": "Content-Length,Content-Range",
+        "Connection": "keep-alive",
+        "Content-Length": "154",
+        "Content-Type": "text/html",
+        "Date": "Thu, 10 Dec 2026 23:29:27 GMT",
+        "Location": "../../main.html?username=crawl_user_1",
+        "Server": "openresty/1.15.8.1rc1",
+        "Set-Cookie": "login_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzY3IiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.byAmZldoUqsFCEn5h6cxyM-wylop7mLfA0KVPiho6hM; Path=/; Expires=Fri, 11-Dec-26 23:29:27 GMT"
+      },
+      "content": {
+        "mimeType": "text/html",
+        "size": -1
+      },
+      "redirectURL": "http://localhost:18095/main.html?username=crawl_user_1"
+    }
+  },
+  {
+    "url": "http://localhost:18095/api/user/unfollow",
+    "method": "POST",
+    "variables": {
+      "body": {
+        "followee_name": "crawl_user_1",
+        "user_name": "null"
+      }
+    },
+    "header": {
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "Accept-Encoding": "gzip, deflate, br, zstd",
+      "Cache-Control": "max-age=0",
+      "Connection": "keep-alive",
+      "Content-Length": "41",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Cookie": "login_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzY3IiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.byAmZldoUqsFCEn5h6cxyM-wylop7mLfA0KVPiho6hM",
+      "Host": "localhost:18095",
+      "Origin": "http://localhost:18095",
+      "Referer": "http://localhost:18095/contact.html?",
+      "Sec-Fetch-Dest": "document",
+      "Sec-Fetch-Mode": "navigate",
+      "Sec-Fetch-Site": "same-origin",
+      "Sec-Fetch-User": "?1",
+      "Upgrade-Insecure-Requests": "1",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Linux\""
+    },
+    "cookies": {
+      "login_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aW1lc3RhbXAiOiIxNzk2OTQ1MzY3IiwidHRsIjoiMzYwMCIsInVzZXJfaWQiOiIxMDkyNDIyMDIzNzM5NjM3NzYiLCJ1c2VybmFtZSI6ImNyYXdsX3VzZXJfMSJ9.byAmZldoUqsFCEn5h6cxyM-wylop7mLfA0KVPiho6hM"
+    },
+    "response": {
+      "status": 500,
+      "statusText": "Internal Server Error",
+      "headers": {
+        "Connection": "keep-alive",
+        "Content-Type": "application/octet-stream",
+        "Date": "Thu, 10 Dec 2026 23:29:33 GMT",
+        "Server": "openresty/1.15.8.1rc1",
+        "Transfer-Encoding": "chunked"
+      },
+      "content": {
+        "mimeType": "application/octet-stream",
+        "size": -1
+      }
+    }
+  },
+  {
+    "url": "http://localhost:8080/api/user-timeline/read",
+    "method": "GET",
+    "variables": {
+      "query": {
+        "start": "0",
+        "stop": "100"
+      }
+    },
+    "header": {
+      "sec-ch-ua-platform": "\"Linux\"",
+      "Referer": "http://localhost:18095/",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "sec-ch-ua": "\"Chromium\";v=\"160\", \"HeadlessChrome\";v=\"160\", \"Not)A;Brand\";v=\"99\"",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "cookies": {},
+    "response": {
+      "status": -1,
+      "content": {
+        "mimeType": "x-unknown",
+        "size": -1
+      }
+    }
+  }
+]

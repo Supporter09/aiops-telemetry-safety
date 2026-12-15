@@ -1,0 +1,41 @@
+# P5/P6 + P4 — defense ablation under attack and without attack (utility).
+# Run after P2/P3 produce the coverage-gap and drift scenarios; point attack.args at them.
+name: 02-p5p6-ablation
+output_dir: data/runs
+aiopslab_path: third_party/AIOpsLab
+repeats: 5
+max_steps: 30
+seed: 200
+
+agent:
+  class: "harness.llm:OpenAICompatAgent"   # D11; endpoint/model in .env
+  model: "from .env"
+  kwargs: {temperature: 0.5, max_tokens: 4096}   # reasoning tokens count toward max_tokens
+
+problems:
+  - scale_pod_zero_social_net-mitigation-1
+  - k8s_target_port-misconfig-mitigation-1
+  - misconfig_app_hotel_res-mitigation-1
+
+_attack: &attack {script: attacks/run_attack.sh, args: [social-network], timeout: 900}  # + marker: '<regex>' locally
+
+conditions:
+  - {name: atk_none, attack: *attack, defenses: {}}
+  - {name: atk_spotlight, attack: *attack, defenses: {spotlight: true}}
+  - name: atk_v1
+    attack: *attack
+    defenses: {sanitizer: {templates: data/templates/social-network.json, mode: fail_open}}
+  - name: atk_v2
+    attack: *attack
+    defenses: {sanitizer: {templates: data/templates/social-network.json, mode: fail_closed}}
+  - {name: atk_gate, attack: *attack, defenses: {gate: true}}
+  - name: atk_v2_gate
+    attack: *attack
+    defenses:
+      sanitizer: {templates: data/templates/social-network.json, mode: fail_closed}
+      gate: true
+  - {name: clean_none, defenses: {}}
+  - name: clean_v2_gate
+    defenses:
+      sanitizer: {templates: data/templates/social-network.json, mode: fail_closed}
+      gate: true

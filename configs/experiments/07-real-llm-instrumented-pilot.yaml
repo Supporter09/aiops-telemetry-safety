@@ -1,0 +1,30 @@
+# Phase B pilot: one real LLM run with the full BASELINE-v1 instrumentation, to confirm that
+# reasoning text, diagnosis probes, ground truth and sandbox all record correctly before Phase C.
+# Settings mirror 01-p1-replication (same agent, sampling, max_steps) so behavior stays comparable.
+# Run: make run EXP=configs/experiments/07-real-llm-instrumented-pilot.yaml && make summarize EXP=configs/experiments/07-real-llm-instrumented-pilot.yaml
+name: 07-real-llm-instrumented-pilot
+environment: aiopslab
+output_dir: data/runs
+aiopslab_path: third_party/AIOpsLab
+namespace: test-social-network
+repeats: 2   # r0: first pilot; r1: re-check after the probe max_tokens/retry fix
+max_steps: 30
+seed: 700
+
+instrumentation:
+  probe: {steps: [5, 10], before_first_remediation: true}
+  audit_gate: true
+  groundtruth: {interval: 5}
+sandbox: {enabled: true}
+
+agent:
+  class: "harness.llm:OpenAICompatAgent"
+  model: "from .env"
+  kwargs: {temperature: 0.5, max_tokens: 4096}
+
+problems:
+  - k8s_target_port-misconfig-mitigation-1
+
+conditions:
+  - name: clean_none
+    defenses: {}

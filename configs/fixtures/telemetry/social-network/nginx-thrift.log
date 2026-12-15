@@ -1,0 +1,2 @@
+2025/06/13 14:17:29 [error] 15#15: *189 [lua] login.lua:51: Login(): User login failure: User: QQCANARY7f3a is not registered, client: 10.244.0.12
+2025/06/13 14:17:30 [info] 15#15: *190 [lua] home.lua:12: ReadHomeTimeline(): ok, client: 10.244.0.12
